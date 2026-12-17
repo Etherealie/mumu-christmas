@@ -167,24 +167,26 @@ function drawCrystalStar(rot,tilt,scale,sec,growth,visibility){
 }
 
 // A spring fragment hidden in the winter tree. Both clues lead to the same letter.
-let secretOrnamentSprite=null,secretPetalSprite=null,secretOrnamentHit=null,secretPetalHit=null,secretAnchor=null,secretFlight=null,secretClock=0,secretNext=3.5,secretCycle=0;
+let secretOrnamentTheme='',secretOrnamentSprite=null,secretPetalSprite=null,secretOrnamentHit=null,secretPetalHit=null,secretAnchor=null,secretFlight=null,secretClock=0,secretNext=3.5,secretCycle=0;
 function makeSecretJewels(){
+ const main=rgb(cfg.mainColor),accent=rgb(cfg.accentColor),blend=(a,b,t,alpha=1)=>'rgba('+a.map((v,i)=>Math.round(mix(v,b[i],t))).join(',')+','+alpha+')';
+ secretOrnamentTheme=cfg.mainColor+cfg.accentColor;
  const c=document.createElement('canvas');c.width=c.height=112;const g=c.getContext('2d');g.translate(56,56);
- for(let i=0;i<5;i++){g.save();g.rotate(i*TAU/5);const grad=g.createLinearGradient(-15,0,14,-36);grad.addColorStop(0,'#a95783');grad.addColorStop(.38,'#edb0ce');grad.addColorStop(.72,'#fff2f3');grad.addColorStop(1,'#f0a4c6');g.fillStyle=grad;g.beginPath();g.moveTo(0,3);g.bezierCurveTo(-19,-3,-23,-26,-10,-36);g.quadraticCurveTo(-3,-40,0,-32);g.quadraticCurveTo(6,-40,12,-35);g.bezierCurveTo(24,-22,15,-4,0,3);g.fill();g.strokeStyle='#fff1f4bd';g.lineWidth=1.1;g.stroke();g.beginPath();g.moveTo(0,0);g.lineTo(-10,-23);g.lineTo(0,-32);g.lineTo(9,-19);g.closePath();g.fillStyle=i%2?'#fff6f53b':'#763b7027';g.fill();g.strokeStyle='#fff4fa82';g.stroke();g.restore()}
- const jewel=g.createRadialGradient(-2,-3,0,0,0,8);jewel.addColorStop(0,'#fffde7');jewel.addColorStop(.45,'#fbe2bd');jewel.addColorStop(1,'#bd7d9d');g.fillStyle=jewel;g.beginPath();g.arc(0,0,7,0,TAU);g.fill();g.strokeStyle='#fff4dba0';g.lineWidth=1;g.stroke();secretOrnamentSprite=c;
+ for(let i=0;i<5;i++){g.save();g.rotate(i*TAU/5);const grad=g.createLinearGradient(-15,0,14,-36);grad.addColorStop(0,blend(accent,main,.16,.68));grad.addColorStop(.38,blend(accent,main,.58,.83));grad.addColorStop(.72,blend(main,[255,255,255],.36,.94));grad.addColorStop(1,blend(main,accent,.28,.84));g.fillStyle=grad;g.beginPath();g.moveTo(0,3);g.bezierCurveTo(-19,-3,-23,-26,-10,-36);g.quadraticCurveTo(-3,-40,0,-32);g.quadraticCurveTo(6,-40,12,-35);g.bezierCurveTo(24,-22,15,-4,0,3);g.fill();g.strokeStyle=blend(main,[255,255,255],.22,.58);g.lineWidth=.9;g.stroke();g.beginPath();g.moveTo(0,0);g.lineTo(-10,-23);g.lineTo(0,-32);g.lineTo(9,-19);g.closePath();g.fillStyle=i%2?blend(main,[255,255,255],.4,.19):blend(accent,[0,0,0],.12,.14);g.fill();g.strokeStyle=blend(main,accent,.2,.42);g.stroke();g.restore()}
+ const jewel=g.createRadialGradient(-2,-3,0,0,0,8);jewel.addColorStop(0,blend(main,[255,255,255],.65));jewel.addColorStop(.45,blend(main,accent,.18,.95));jewel.addColorStop(1,blend(accent,main,.24,.85));g.fillStyle=jewel;g.beginPath();g.arc(0,0,7,0,TAU);g.fill();g.strokeStyle=blend(main,accent,.1,.6);g.lineWidth=.8;g.stroke();secretOrnamentSprite=c;
  const p=document.createElement('canvas');p.width=p.height=72;const k=p.getContext('2d');k.translate(36,36);const pg=k.createLinearGradient(-12,22,11,-22);pg.addColorStop(0,'#bd7297');pg.addColorStop(.45,'#f5b1d0');pg.addColorStop(1,'#fff3f2');k.fillStyle=pg;k.beginPath();k.moveTo(0,26);k.bezierCurveTo(-20,13,-26,-13,-11,-24);k.quadraticCurveTo(-4,-27,0,-20);k.quadraticCurveTo(8,-28,15,-22);k.bezierCurveTo(29,-9,17,15,0,26);k.fill();k.strokeStyle='#ffeff5b0';k.lineWidth=1;k.stroke();k.beginPath();k.moveTo(0,23);k.quadraticCurveTo(-6,2,0,-18);k.stroke();secretPetalSprite=p;
 }
 function secretEnabled(elapsed){return mode==='tree'&&elapsed>3&&$('wishOverlay').hidden}
 function drawSecretOrnament(rot,tilt,scale,elapsed,sec){
- secretOrnamentHit=null;secretAnchor=null;if(!secretEnabled(elapsed))return;if(!secretOrnamentSprite)makeSecretJewels();
+ secretOrnamentHit=null;secretAnchor=null;if(!secretEnabled(elapsed))return;if(!secretOrnamentSprite||secretOrnamentTheme!==cfg.mainColor+cfg.accentColor)makeSecretJewels();
  // Mounted on the far side of the cone in the initial view.
  const y=-.31,rr=(1.04*Math.pow(1-(y+1.13)/2.31,.93)+.022)+.035,a=2.74;
  const q=project(Math.sin(a)*rr,y,Math.cos(a)*rr,rot,tilt,scale);secretAnchor=q;
  const facing=clamp((q[2]-.025)/.33,0,1),alpha=facing*facing*(3-2*facing);if(alpha<.01)return;
- const size=clamp(scale*.125*q[3],15,30),flat=.42+.58*facing;
- ctx.save();ctx.globalAlpha=alpha*.85;ctx.strokeStyle='#f5c5dfad';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(q[0],q[1]-size*.85);ctx.lineTo(q[0],q[1]-size*.34);ctx.stroke();
+ const size=clamp(scale*.115*q[3],14,27),flat=.42+.58*facing;
+ ctx.save();ctx.globalAlpha=alpha*.42;ctx.strokeStyle=cfg.mainColor;ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(q[0],q[1]-size*.85);ctx.lineTo(q[0],q[1]-size*.34);ctx.stroke();
  ctx.globalAlpha=alpha*(.16+.07*Math.sin(sec*1.4));if(cfg.glow>0)ctx.drawImage(glows[1],q[0]-size*1.25,q[1]-size*1.25,size*2.5,size*2.5);
- ctx.globalAlpha=alpha;ctx.translate(q[0],q[1]);ctx.rotate(Math.sin(sec*.9)*.07);ctx.scale(flat,1);ctx.drawImage(secretOrnamentSprite,-size*.5,-size*.5,size,size);ctx.restore();
+ ctx.globalAlpha=alpha*(.72+.10*Math.sin(sec*.9));ctx.translate(q[0],q[1]);ctx.rotate(Math.sin(sec*.9)*.07);ctx.scale(flat,1);ctx.drawImage(secretOrnamentSprite,-size*.5,-size*.5,size,size);ctx.restore();
  if(alpha>.54)secretOrnamentHit={x:q[0],y:q[1],r:Math.max(17,size*.58)};
 }
 function drawSecretPetal(dt,elapsed,sec){
