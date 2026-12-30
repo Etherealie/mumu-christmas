@@ -78,53 +78,86 @@
 .ny-icon-btn{padding:8px;min-width:36px;height:36px}
 .ny-icon-btn svg{width:17px;height:17px}
 
-.ny-center{width:min(100%,460px);margin:auto 0;padding:6px 0 12px;transition:opacity .38s ease,transform .38s ease}
-#newYearOverlay.sky-only .ny-center{opacity:0;transform:translateY(14px);pointer-events:none}
+.ny-center{width:min(100%,460px);margin:auto 0;padding:6px 0 12px;transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+#newYearOverlay.intro .ny-center,#newYearOverlay.sky-only .ny-center{opacity:0;transform:translateY(16px);pointer-events:none}
+#newYearOverlay.intro .ny-topbar,#newYearOverlay.intro .ny-footer-hint{opacity:0;pointer-events:none}
+.ny-topbar,.ny-footer-hint{transition:opacity .5s ease}
+
+.ny-intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease}
+#newYearOverlay.intro .ny-intro{opacity:1;visibility:visible}
+.ny-intro-years{display:flex;align-items:center;gap:16px;font-family:Georgia,"Songti SC",serif;font-size:clamp(34px,9vw,68px);letter-spacing:.08em;line-height:1}
+.ny-intro-old{color:rgba(226,216,238,.52);animation:nyOldFade 2.6s ease forwards}
+.ny-intro-arrow{font-size:.55em;color:#ffd99e;opacity:.85}
+.ny-intro-new{color:#fff2d6;text-shadow:0 0 26px rgba(255,214,142,.72),0 0 56px rgba(255,180,196,.4);animation:nyNewGlow 2.4s ease both}
+.ny-intro-title{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(22px,5vw,34px);color:#fff6ea;letter-spacing:.14em;text-shadow:0 2px 24px rgba(10,6,24,.9),0 0 28px rgba(255,210,145,.36);animation:nyIntroRise 1.2s .4s ease both}
+.ny-skip-intro{pointer-events:auto;position:fixed;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;border:1px solid rgba(255,224,178,.42);background:rgba(16,14,32,.52);color:#ffecd0;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(8px);transition:border-color .2s,background .2s}
+.ny-skip-intro:hover,.ny-skip-intro:focus-visible{border-color:#ffe3b3;background:rgba(36,28,56,.75);outline:none}
+@keyframes nyOldFade{0%{opacity:.95;transform:scale(1)}100%{opacity:.38;transform:scale(.94)}}
+@keyframes nyNewGlow{0%{opacity:.2;transform:scale(.88);filter:blur(4px)}55%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes nyIntroRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
 .ny-hero{text-align:center;margin-bottom:14px;text-shadow:0 2px 18px rgba(8,6,20,.82)}
 .ny-kicker{font-size:10px;letter-spacing:.32em;color:#ffd9a0;text-transform:uppercase;margin-bottom:6px}
 .ny-title{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.12;margin:0;color:#fff6e8;text-shadow:0 0 28px rgba(255,214,150,.32),0 3px 16px rgba(8,6,20,.8)}
 .ny-sub{font-size:12px;letter-spacing:.14em;color:#e6d8cc;margin-top:8px;opacity:.92}
 
-.ny-card{pointer-events:auto;background:linear-gradient(155deg,rgba(26,20,46,.76),rgba(13,12,28,.84));border:1px solid rgba(255,222,173,.28);border-radius:22px;backdrop-filter:blur(14px);padding:clamp(16px,3.8vw,24px);box-shadow:0 0 42px rgba(255,208,140,.1),0 22px 70px rgba(0,0,0,.45)}
-.ny-tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(10,8,22,.56);border:1px solid rgba(255,222,173,.18);margin-bottom:16px}
-.ny-tabs button{flex:1;border:0;border-radius:999px;background:transparent;color:#d9cccf;padding:8px 10px;font-size:12px;letter-spacing:.08em;transition:background .2s,color .2s}
+.ny-card{pointer-events:auto;background:linear-gradient(155deg,rgba(22,18,42,.44),rgba(12,11,26,.52));border:1px solid rgba(255,224,178,.28);border-radius:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:clamp(16px,3.8vw,24px);box-shadow:0 0 38px rgba(255,208,140,.08),0 18px 60px rgba(0,0,0,.38)}
+.ny-tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(10,8,22,.46);border:1px solid rgba(255,222,173,.2);margin-bottom:15px}
+.ny-tabs button{flex:1;border:0;border-radius:999px;background:transparent;color:#e5d8dc;padding:8px 10px;font-size:12px;letter-spacing:.08em;transition:background .2s,color .2s}
 .ny-tabs button[aria-selected=true]{background:linear-gradient(135deg,#ffe2b3,#f5be78);color:#1f142a;font-weight:600}
 .ny-tabs button:focus-visible{outline:2px solid #ffd9a0;outline-offset:1px}
 
-.ny-lyric{padding:11px 14px;border-radius:14px;background:rgba(255,218,166,.07);border-left:2px solid rgba(255,214,150,.68);margin-bottom:14px;text-align:left;line-height:1.8;color:#ffe3b8;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(13px,3.2vw,15px)}
-.ny-lyric small{display:block;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#d9c8be;opacity:.85;margin-top:4px;letter-spacing:.04em}
-.ny-letter-body p{font-size:clamp(13px,3.2vw,14.5px);line-height:1.85;margin:10px 0;color:#f4ecea}
-.ny-letter-body .ny-closing{color:#ffe2b3;font-weight:600;margin-top:13px}
-.ny-letter-body .ny-sign{text-align:right;color:#ffd59a;font-size:13px;letter-spacing:.08em;margin-top:8px}
+.ny-lyric{padding:11px 14px;border-radius:14px;background:rgba(255,218,166,.08);border-left:2px solid rgba(255,214,150,.72);margin-bottom:14px;text-align:left;line-height:1.8;color:#ffe6bf;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(13px,3.2vw,15px);text-shadow:0 1px 12px rgba(8,6,20,.88)}
+.ny-lyric small{display:block;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#e4d4c9;opacity:.9;margin-top:4px;letter-spacing:.04em}
+.ny-letter-body p{font-size:clamp(13px,3.2vw,14.5px);line-height:1.85;margin:10px 0;color:#fbf4f2;text-shadow:0 1px 12px rgba(8,6,20,.9)}
+.ny-letter-body .ny-closing{color:#ffe4b8;font-weight:600;margin-top:13px}
+.ny-letter-body .ny-sign{text-align:right;color:#ffd89e;font-size:13px;letter-spacing:.08em;margin-top:8px}
 .ny-cta-wrap{display:flex;justify-content:center;margin-top:15px}
-.ny-cta{border:1px solid rgba(255,214,153,.55);background:linear-gradient(135deg,rgba(255,214,150,.22),rgba(244,173,196,.18));color:#ffecd0;border-radius:999px;padding:10px 20px;font-size:13px;letter-spacing:.08em;transition:transform .2s,border-color .2s,box-shadow .2s}
-.ny-cta:hover,.ny-cta:focus-visible{transform:translateY(-1px);border-color:#ffe3b3;box-shadow:0 0 20px rgba(255,214,143,.25);outline:none}
+.ny-cta{border:1px solid rgba(255,214,153,.58);background:linear-gradient(135deg,rgba(255,214,150,.22),rgba(244,173,196,.18));color:#ffefd6;border-radius:999px;padding:10px 20px;font-size:13px;letter-spacing:.08em;transition:transform .2s,border-color .2s,box-shadow .2s}
+.ny-cta:hover,.ny-cta:focus-visible{transform:translateY(-1px);border-color:#ffe3b3;box-shadow:0 0 20px rgba(255,214,143,.28);outline:none}
 
-.ny-omikuji{position:relative;min-height:184px;padding:22px 18px;border-radius:16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,rgba(255,244,226,.07),rgba(255,222,173,.03));border:1px solid rgba(255,222,173,.26);transition:border-color .35s,box-shadow .35s,background .35s}
+/* Realistic starlight fortune tube */
+.ny-tube-box{display:flex;justify-content:center;align-items:flex-end;height:78px;margin-bottom:10px;position:relative}
+.ny-tube{position:relative;width:54px;height:68px;cursor:pointer;transform-origin:50% 88%;transition:transform .2s}
+.ny-tube:hover{transform:translateY(-2px)}
+.ny-tube svg{width:54px;height:68px;overflow:visible;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+.ny-tube.shaking{animation:nyTubeShake .46s ease-in-out}
+.ny-stick{transform:translateY(0);transition:transform .34s cubic-bezier(.18,.9,.3,1.15),filter .3s}
+.ny-tube.rising .ny-stick{transform:translateY(-22px);filter:drop-shadow(0 0 10px rgba(255,222,135,.95))}
+@keyframes nyTubeShake{0%,100%{transform:rotate(0) translateY(0)}16%{transform:rotate(-13deg) translateY(-4px)}34%{transform:rotate(12deg) translateY(-2px)}52%{transform:rotate(-10deg) translateY(-5px)}70%{transform:rotate(8deg) translateY(-2px)}86%{transform:rotate(-4deg) translateY(-1px)}}
+
+.ny-omikuji{position:relative;min-height:158px;padding:19px 16px;border-radius:16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(180deg,rgba(255,244,226,.09),rgba(255,222,173,.04));border:1px solid rgba(255,222,173,.28);transition:border-color .35s,box-shadow .35s,background .35s}
 .ny-omikuji::before,.ny-omikuji::after{content:"";position:absolute;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,214,150,.55),transparent)}
 .ny-omikuji::before{top:9px}
 .ny-omikuji::after{bottom:9px}
-.ny-omikuji.shaking{animation:nyShake .58s ease-in-out}
-.ny-omikuji.special{border-color:rgba(255,212,115,.88);background:linear-gradient(160deg,rgba(255,215,120,.16),rgba(255,175,204,.1));box-shadow:0 0 34px rgba(255,208,110,.28),inset 0 0 24px rgba(255,224,150,.12)}
-@keyframes nyShake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-6px) rotate(-1.5deg)}30%{transform:translateX(6px) rotate(1.5deg)}45%{transform:translateX(-5px) rotate(-1.1deg)}60%{transform:translateX(5px) rotate(1.1deg)}75%{transform:translateX(-2.5px) rotate(-.5deg)}90%{transform:translateX(2.5px) rotate(.5deg)}}
-.ny-grade{display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;color:#ffdca5;background:rgba(255,214,150,.14);border:1px solid rgba(255,214,150,.36)}
-.ny-omikuji.special .ny-grade{background:linear-gradient(135deg,#ffe296,#f5b95b);color:#26160a;border-color:transparent;font-weight:600}
-.ny-fortune-quote{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(16px,4vw,20px);line-height:1.5;color:#fff4e2}
-.ny-fortune-body{font-size:13.5px;line-height:1.8;color:#eadfd9;max-width:340px}
-.ny-progress{text-align:center;font-size:11px;letter-spacing:.12em;color:#d6c6b8;margin-top:12px}
-.ny-draw-wrap{display:flex;justify-content:center;margin-top:14px}
-.ny-draw-btn{background:linear-gradient(135deg,#ffe2b3,#f3b972);color:#1f142a;border:0;border-radius:999px;padding:11px 26px;font-size:13px;font-weight:600;letter-spacing:.1em;box-shadow:0 6px 22px rgba(243,185,114,.28);transition:transform .18s,box-shadow .2s,opacity .2s}
+.ny-omikuji.reveal{animation:nySlipReveal .4s ease both}
+.ny-omikuji.special{border-color:rgba(255,214,118,.92);background:linear-gradient(160deg,rgba(255,215,120,.2),rgba(255,175,204,.14));box-shadow:0 0 36px rgba(255,208,110,.36),inset 0 0 24px rgba(255,228,162,.16)}
+@keyframes nySlipReveal{from{opacity:.3;transform:translateY(6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ny-grade{display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;color:#ffe0ab;background:rgba(255,214,150,.16);border:1px solid rgba(255,214,150,.38);text-shadow:0 1px 8px rgba(8,6,20,.6)}
+.ny-omikuji.special .ny-grade{background:linear-gradient(135deg,#ffe59e,#f5b856);color:#26160a;border-color:transparent;font-weight:600;text-shadow:none}
+.ny-fortune-quote{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(15px,3.8vw,19px);line-height:1.52;color:#fff6e8;text-shadow:0 1px 12px rgba(8,6,20,.88)}
+.ny-fortune-body{font-size:13px;line-height:1.8;color:#f2e8e2;max-width:340px;text-shadow:0 1px 10px rgba(8,6,20,.9)}
+.ny-progress{text-align:center;font-size:11px;letter-spacing:.12em;color:#e4d3c4;margin-top:11px;text-shadow:0 1px 10px rgba(8,6,20,.85)}
+.ny-gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:9px}
+.ny-chip{padding:4px 10px;border-radius:999px;font-size:11px;letter-spacing:.06em;border:1px solid rgba(255,222,173,.2);background:rgba(16,14,32,.46);color:rgba(226,214,208,.48);transition:border-color .2s,background .2s,color .2s,transform .16s}
+.ny-chip:disabled{cursor:default;opacity:.6}
+.ny-chip.collected{border-color:rgba(255,218,162,.48);background:rgba(255,214,150,.14);color:#ffe9c8}
+.ny-chip.collected:hover{transform:translateY(-1px);border-color:rgba(255,228,181,.85)}
+.ny-chip.special.collected{border-color:rgba(255,214,112,.88);background:linear-gradient(135deg,rgba(255,222,140,.32),rgba(255,176,206,.24));color:#fff4cf;box-shadow:0 0 12px rgba(255,208,110,.26)}
+.ny-chip.active{border-color:#ffe3b3;background:rgba(255,220,162,.3);color:#fff8ec}
+.ny-draw-wrap{display:flex;justify-content:center;margin-top:13px}
+.ny-draw-btn{background:linear-gradient(135deg,#ffe2b3,#f3b972);color:#1f142a;border:0;border-radius:999px;padding:11px 26px;font-size:13px;font-weight:600;letter-spacing:.08em;box-shadow:0 6px 22px rgba(243,185,114,.28);transition:transform .18s,box-shadow .2s}
 .ny-draw-btn:hover,.ny-draw-btn:focus-visible{transform:translateY(-1px);box-shadow:0 8px 26px rgba(243,185,114,.42);outline:none}
-.ny-footer-hint{font-size:11px;letter-spacing:.12em;color:rgba(244,228,210,.72);text-shadow:0 1px 10px rgba(8,6,20,.85);margin-top:4px;text-align:center}
+.ny-footer-hint{font-size:11px;letter-spacing:.12em;color:rgba(244,228,210,.78);text-shadow:0 1px 10px rgba(8,6,20,.9);margin-top:4px;text-align:center}
 
-@media(max-width:600px){.ny-entry-wrap{margin-bottom:7px}.ny-entry{padding:6px 13px;font-size:11px;letter-spacing:.1em}.ny-pill-btn{padding:7px 11px;font-size:11px}.ny-icon-btn{padding:7px;min-width:32px;height:32px}.ny-card{padding:15px 14px;border-radius:18px}}
-@media(max-height:500px){.ny-entry-wrap{margin-bottom:3px}.ny-entry{padding:4px 11px;font-size:10px}.ny-hero{margin-bottom:6px}.ny-title{font-size:24px}.ny-sub{display:none}.ny-card{padding:12px}}
-@media(prefers-reduced-motion:reduce){.ny-entry,.ny-spark,.ny-omikuji.shaking,#newYearOverlay:not([hidden]){animation:none!important}}
+@media(max-width:600px){.ny-entry-wrap{margin-bottom:7px}.ny-entry{padding:6px 13px;font-size:11px;letter-spacing:.1em}.ny-pill-btn{padding:7px 11px;font-size:11px}.ny-icon-btn{padding:7px;min-width:32px;height:32px}.ny-card{padding:14px 13px;border-radius:18px}.ny-tube-box{height:68px;margin-bottom:7px}}
+@media(max-height:500px){.ny-entry-wrap{margin-bottom:3px}.ny-entry{padding:4px 11px;font-size:10px}.ny-hero{margin-bottom:6px}.ny-title{font-size:24px}.ny-sub{display:none}.ny-card{padding:11px}.ny-tube-box{height:58px;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.ny-entry,.ny-spark{animation:none!important}}
 </style></head>
 <body><canvas id="scene" aria-label="可交互的发光粒子圣诞树" tabindex="0"></canvas>
 <header><div class="eyebrow">A little winter magic · For 木木</div><h1 id="headline">Merry Christmas</h1><div class="subtitle" id="subtitle" tabindex="0">愿所有美好，如期而至</div></header>
 <div class="tools"><button id="musicBtn" aria-label="播放或暂停音乐" title="音乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.7-2 3-4 3s-3-1-3-2.5S4 16 6 16s3 .7 3 2Zm12-2c0 1.7-2 3-4 3s-3-1-3-2.5 2-2.5 4-2.5 3 .7 3 2Z"/></svg></button><button id="motionBtn" aria-label="开启或关闭陀螺仪" title="陀螺仪" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(20 12 12)"/><path d="M3 7a10 10 0 0 0 0 10M21 7a10 10 0 0 1 0 10"/></svg></button><button id="settingsBtn" aria-label="打开定制设置" title="定制设置" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#171528"/><circle cx="15" cy="12" r="2" fill="#171528"/><circle cx="10" cy="18" r="2" fill="#171528"/></svg></button></div>
-<div class="bottom"><div class="ny-entry-wrap"><button id="newYearEntry" class="ny-entry" type="button" aria-haspopup="dialog"><span class="ny-spark" aria-hidden="true">✦</span><span>2027 · 元旦快乐</span><span class="ny-arrow" aria-hidden="true">›</span></button></div><div class="note" id="note">木木，圣诞节快乐</div><nav class="modes" aria-label="粒子形态"><button data-mode="tree" aria-pressed="true">圣诞树</button><button data-mode="heart" aria-pressed="false">爱心</button><button data-mode="holiday" aria-pressed="false">节日祝福</button><button data-mode="exam" aria-pressed="false">高考顺利</button></nav><div class="hint">拖动旋转 · 双指缩放 / 滚轮 · 点击照片</div><div class="signature">Made with care by 可可 · 2026</div></div>
+<div class="bottom"><div class="ny-entry-wrap"><button id="newYearEntry" class="ny-entry" type="button" aria-haspopup="dialog"><span class="ny-spark" aria-hidden="true">✦</span><span>2027 · 元旦快乐</span><span class="ny-arrow" aria-hidden="true">›</span></button></div><div class="note" id="note">木木，圣诞节快乐</div><nav class="modes" aria-label="粒子形态"><button data-mode="tree" aria-pressed="true">圣诞树</button><button data-mode="heart" aria-pressed="false">爱心</button><button data-mode="holiday" aria-pressed="false">节日祝福</button><button data-mode="exam" aria-pressed="false">高考顺利</button></nav><div class="hint">拖动旋转 · 双指缩放 / 滚轮 · 点击照片</div><div class="signature">Made with care by 可可 · 2026 → 2027</div></div>
 <aside class="side" id="settings" aria-label="定制设置" inert><div class="panel-top"><h2>定制你的星光</h2><button id="closeSettings" aria-label="关闭设置">关闭</button></div>
 <div class="section"><h3>01 / 配色与画质</h3><div class="field"><label for="theme">预设主题</label><select id="theme"><option value="lavender">银白淡紫</option><option value="gold">香槟金</option><option value="ice">冰蓝银白</option><option value="rose">玫瑰粉</option><option value="classic">经典红绿</option><option value="custom">自定义</option></select></div><div class="field"><label for="mainColor">主光色</label><input id="mainColor" type="color"></div><div class="field"><label for="accentColor">辅助光色</label><input id="accentColor" type="color"></div><div class="field"><label for="bgColor">背景色</label><input id="bgColor" type="color"></div><div class="field"><label for="quality">画质</label><select id="quality"><option value="auto">自动（推荐）</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">精细</option></select></div><div class="field"><label for="count">粒子上限</label><input id="count" type="range" min="800" max="10000" step="200"><output id="countOut"></output></div><div class="field"><label for="glow">辉光</label><input id="glow" type="range" min="0" max="2" step="0.05"><output id="glowOut"></output></div><div class="field"><label for="speed">自动旋转</label><input id="speed" type="range" min="0" max="2" step="0.05"><output id="speedOut"></output></div><div class="small" id="perf">自动检测设备性能</div><div class="wrap"><button id="replay">重播生长动画</button><button id="resetView">重置视角</button></div></div>
 <div class="section"><h3>02 / 专属祝福</h3><div class="field"><label for="titleText">主标题</label><input id="titleText" type="text" maxlength="80"></div><div class="field"><label for="subText">副标题</label><input id="subText" type="text" maxlength="80"></div><label class="small" for="holidayText">节日粒子文字（换行分行显示）</label><textarea id="holidayText" maxlength="120"></textarea><label class="small" for="examText">高考粒子文字</label><textarea id="examText" maxlength="120"></textarea></div>
@@ -151,6 +184,11 @@
 </div></div>
 <div class="overlay" id="newYearOverlay" hidden>
 <canvas id="nyCanvas" aria-label="2027 跨年烟花夜空"></canvas>
+<div class="ny-intro" id="nyIntro" aria-hidden="true">
+<div class="ny-intro-years"><span class="ny-intro-old">2026</span><span class="ny-intro-arrow">→</span><span class="ny-intro-new">2027</span></div>
+<div class="ny-intro-title">木木，元旦快乐</div>
+<button id="nySkipIntro" class="ny-skip-intro" type="button">跳过开场 ›</button>
+</div>
 <div class="ny-shell">
 <div class="ny-topbar">
 <button id="closeNewYear" class="ny-pill-btn" type="button">← 回到冬夜</button>
@@ -181,12 +219,34 @@
 <div class="ny-cta-wrap"><button id="nyGoFortune" class="ny-cta" type="button">去抽一支 2027 好运签 ✦</button></div>
 </div>
 <div id="nyPanelFortune" role="tabpanel" aria-labelledby="nyTabFortune" hidden>
+<div class="ny-tube-box" id="nyTubeBox">
+<div class="ny-tube" id="nyTube" title="点击摇签" role="button" tabindex="0" aria-label="摇动星光签筒">
+<svg viewBox="0 0 54 68" aria-hidden="true">
+<g stroke="#e9c88c" stroke-width="2.6" stroke-linecap="round">
+<line x1="18" y1="30" x2="15" y2="11"/>
+<line x1="23" y1="29" x2="21" y2="8"/>
+<line x1="31" y1="29" x2="33" y2="9"/>
+<line x1="36" y1="30" x2="39" y2="12"/>
+</g>
+<g class="ny-stick" id="nyStick">
+<rect x="24.5" y="4" width="5" height="28" rx="2" fill="#ffe7ad" stroke="#f5b858" stroke-width=".8"/>
+<circle cx="27" cy="9" r="1.4" fill="#d96b6b"/>
+</g>
+<path d="M11 29h32l-3.2 31a4 4 0 0 1-4 3.6H18.2a4 4 0 0 1-4-3.6Z" fill="#2c1d3d" stroke="#ecc784" stroke-width="1.3"/>
+<ellipse cx="27" cy="29" rx="16" ry="3.8" fill="#462d57" stroke="#f2cf8d" stroke-width="1.2"/>
+<path d="M13 42q14 4.2 28 0" fill="none" stroke="#f2cf8d" stroke-opacity=".65" stroke-width="1"/>
+<path d="M14 50q13 3.6 26 0" fill="none" stroke="#f2cf8d" stroke-opacity=".42" stroke-width=".9"/>
+<text x="27" y="48.5" text-anchor="middle" fill="#ffe5b4" font-size="9" font-family="Georgia,serif">✦</text>
+</svg>
+</div>
+</div>
 <div class="ny-omikuji" id="nySlip" aria-live="polite">
 <span class="ny-grade" id="nyGrade">2027 · 新春签筒</span>
 <div class="ny-fortune-quote" id="nyQuote">「愿新岁第一束光，先照亮你」</div>
-<div class="ny-fortune-body" id="nyBody">轻点下方按钮摇一支新年签，8 支专属签文不重复掉落，里面还藏着 1 支特别的金色满愿签。</div>
+<div class="ny-fortune-body" id="nyBody">轻点上方签筒或下方按钮摇一支新年签，共 7 支专属签文；点击下方签牌可随时回看已收集的签文。</div>
 </div>
-<div class="ny-progress" id="nyProgress">已收集 0 / 8 支新年签</div>
+<div class="ny-progress" id="nyProgress">已收集 0 / 7 支新年签</div>
+<div class="ny-gallery" id="nyGallery" aria-label="已收集签文图鉴"></div>
 <div class="ny-draw-wrap"><button id="nyDrawBtn" class="ny-draw-btn" type="button">摇一支新年签 ✦</button></div>
 </div>
 </div>
@@ -526,112 +586,199 @@ $('musicBtn').onclick=()=>playing?stopMusic():playMusic();$('addMusic').onclick=
 const fields=['theme','mainColor','accentColor','bgColor','quality','count','glow','speed','titleText','subText','holidayText','examText','photoMode','track','volume'];function sync(){for(const k of fields)$(k).value=cfg[k];for(const k of ['count','glow','speed','volume'])$(k+'Out').textContent=k==='volume'?Math.round(cfg[k]*100)+'%':String(cfg[k]);updateText();updateMusic()}
 let textTimer;for(const k of fields){$(k).addEventListener(['theme','quality','photoMode','track'].includes(k)?'change':'input',()=>{const val=$(k).value;if(k==='track'){const was=playing;stopMusic();if(val==='upload'&&!cfg.audioData){toast('请先上传音乐');sync();if(was)playMusic();return}cfg.track=val;sync();if(was)playMusic();return}cfg[k]=['count','glow','speed','volume'].includes(k)?Number(val):val;if(k==='theme'&&presets[val]){[cfg.mainColor,cfg.accentColor,cfg.bgColor]=presets[val];sprites();resize()}if(['mainColor','accentColor','bgColor'].includes(k)){cfg.theme='custom';sprites();resize()}if(k==='quality'){if(val==='auto'){autoLevel=matchMedia('(pointer:coarse)').matches?'medium':'high';qualitySince=performance.now()}resize()}if(['holidayText','examText'].includes(k)){clearTimeout(textTimer);textTimer=setTimeout(rebuildText,200)}sync()})}
 $('save').onclick=()=>{try{localStorage.setItem(storageKey,JSON.stringify(cfg));toast('已保存到此浏览器')}catch{toast('本地存储空间不足，请导出专属 HTML')}};$('exportJSON').onclick=()=>download('mumu-config.json',JSON.stringify(cfg,null,2),'application/json');$('exportHTML').onclick=()=>{const json=JSON.stringify(cfg).replace(/</g,'\\u003c');const html=originalHTML.replace(/(<script id="embedded-config" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);download('mumu-winter.html',html,'text/html;charset=utf-8')};$('importJSON').onclick=()=>$('configInput').click();$('configInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||Array.isArray(data))throw Error();stopMusic();cfg=sanitize(data);applyConfig();toast('配置已导入')}catch{toast('配置文件无效')}};$('reset').onclick=()=>{if(!confirm('恢复初始配色、文字、照片和音乐？'))return;stopMusic();cfg=sanitize(defaults);try{localStorage.removeItem(storageKey)}catch{}applyConfig();replay();toast('已恢复初始设置')};function applyConfig(){sync();sprites();resize();rebuildText();refreshPhotos()}
-// 2027 New Year interactive fireworks, Haru letter & 8 bespoke fortunes.
+// 2027 New Year romantic fireworks, 3s intro, shooting stars & 2.7% gacha fortune draw.
 const nyOverlay=$('newYearOverlay'),nyCanvas=$('nyCanvas'),ng=nyCanvas.getContext('2d',{alpha:false});
+const nyTrailCanvas=document.createElement('canvas'),tg=nyTrailCanvas.getContext('2d');
 const nyPalettes=[
- ['#fff4d8','#ffd68a','#f2a65a'],
- ['#fff0f5','#ffb7d2','#e879a8'],
- ['#f4eeff','#c9b7ff','#8f7bf5'],
- ['#eefaff','#a6dcff','#6fb3f2'],
- ['#fff2e8','#ffc4a3','#f28b82']
+ ['#fff5dc','#ffd68a','#f2a556'], // champagne gold willow
+ ['#fff0f5','#ffb5d2','#e879a8'], // sakura rose
+ ['#f5eeff','#cbb7ff','#917bf5'], // starlight lavender
+ ['#eefaff','#a8dcff','#70b3f2'], // dawn sky blue
+ ['#fff2e8','#ffc4a3','#f28d82']  // warm peach coral
 ];
+const nyNormalCount=7;
 const nyFortunes=[
- {grade:'大吉 · 晴空签',quote:'「晴れに晴れ、花よ咲け」',body:'新年伊始，乌云散尽。愿你这一年所遇皆晴朗，眼底常有星光。'},
- {grade:'上上签 · 折桂签',quote:'「笔锋所至，皆是心之所向」',body:'那些伏案的夜都会化作盛夏的回响，2027 高考顺利，稳稳去往你最向往的地方。'},
- {grade:'大吉 · 逢春签',quote:'「山高路远，终有相逢」',body:'2027 的花期已经很近了，愿地图上遥远的两点，今年能早早并肩看同一场花开。'},
- {grade:'上吉 · 温热签',quote:'「天冷加衣，岁岁平安」',body:'不必总是紧绷着赶路，愿你三餐准时、好眠无梦、平安喜乐，累了就抬头看看这片烟花。'},
- {grade:'大吉 · 乘风签',quote:'「あの雲も越えてゆけ」',body:'越过眼前这片云，前面就是万里晴空。愿你勇敢无畏，风会把你送到更远、更好的地方。'},
- {grade:'上上签 · 顺遂签',quote:'「凡是过往，皆为序章」',body:'2026 的疲惫就留在昨天，2027 的每一天都轻装上阵，所求皆如愿，所行化坦途。'},
- {grade:'大吉 · 星光签',quote:'「微光相伴，从不孤单」',body:'哪怕偶尔觉得路还长，也记得始终有人在远方为你加油、替你许愿。'},
- {grade:'隐藏彩蛋 · 满愿签',quote:'「今年所有的好运，都偏心给你」',body:'圣诞的星光与元旦的烟火一起作证：木木，2027 一定会是非常好的一年。',special:true}
+ {tag:'晴空',grade:'大吉 · 晴空签',quote:'「晴れに晴れ、花よ咲け」',body:'新年伊始，乌云散尽。愿你这一年所遇皆晴朗，眼底常有星光。'},
+ {tag:'折桂',grade:'上上签 · 折桂签',quote:'「笔锋所至，皆是心之所向」',body:'那些伏案的夜都会化作盛夏的回响，2027 高考顺利，稳稳去往你最向往的地方。'},
+ {tag:'逢春',grade:'大吉 · 逢春签',quote:'「山高路远，终有相逢」',body:'2027 的花期已经很近了，愿地图上遥远的两点，今年能早早并肩看同一场花开。'},
+ {tag:'温热',grade:'上吉 · 温热签',quote:'「天冷加衣，岁岁平安」',body:'不必总是紧绷着赶路，愿你三餐准时、好眠无梦、平安喜乐，累了就抬头看看这片烟花。'},
+ {tag:'乘风',grade:'大吉 · 乘风签',quote:'「あの雲も越えてゆけ」',body:'越过眼前这片云，前面就是万里晴空。愿你勇敢无畏，风会把你送到更远、更好的地方。'},
+ {tag:'顺遂',grade:'上上签 · 顺遂签',quote:'「凡是过往，皆为序章」',body:'2026 的疲惫就留在昨天，2027 的每一天都轻装上阵，所求皆如愿，所行化坦途。'},
+ {tag:'星光',grade:'大吉 · 星光签',quote:'「微光相伴，从不孤单」',body:'哪怕偶尔觉得路还长，也记得始终有人在远方为你加油、替你许愿。'},
+ {tag:'金榜',grade:'✦ 隐藏签 · 金榜题名',quote:'「所有星光赶路的人，终会在盛夏与理想撞个满怀」',body:'那些吹过冬夜的冷风和写满笔记的深夜，都会在六月替你开出最盛大的花。2027，愿木木落笔生辉，如愿去往自己最向往的地方。',special:true},
+ {tag:'赴约',grade:'✦ 隐藏签 · 花期赴约',quote:'「等风吹过云端，我们就去同一棵树下见面吧」',body:'从圣诞的雪夜到元旦的烟火，离下一次花开又近了一程。2027 年，愿地图上遥远的两点，真的变成并肩同行的一段路。',special:true}
 ];
-let nyOpen=false,nyW=0,nyH=0,nyDpr=1,nyFrame=0,nyLast=0,nyNextLaunch=0,nyBg=null,nyDawn=null;
-let nyStars=[],nyEmbers=[],nyRockets=[],nySparks=[],nyRipples=[],nyBag=[],nyCollected=new Set(),nyDrawing=false,nyDrawTimer=0,nyOpeningTimers=[];
+let nyGlowSprites=[],nyText2027Pts=[];
+let nyOpen=false,nyW=0,nyH=0,nyDpr=1,nyFrame=0,nyLast=0,nyNextLaunch=0,nyNextMeteor=0,nyBg=null,nyDawn=null;
+let nyStars=[],nyMeteors=[],nyRockets=[],nySparks=[],nyRipples=[],nyCollected=new Set(),nyActiveIndex=-1;
+let nyDraws=0,nyDrawing=false,nyPendingIdx=-1,nyPhaseTimer=0,nyRevealTimer=0,nyOpeningTimers=[],nyIntroTimer=0;
 const nyMobile=()=>matchMedia('(pointer:coarse)').matches;
+function nyMakeGlowSprites(){
+ nyGlowSprites=nyPalettes.map(pal=>pal.map(hex=>{
+  const c=document.createElement('canvas');c.width=c.height=36;
+  const g=c.getContext('2d'),col=rgb(hex).join(',');
+  const gr=g.createRadialGradient(18,18,0,18,18,18);
+  gr.addColorStop(0,'rgba(255,255,255,1)');
+  gr.addColorStop(.18,`rgba(${col},.92)`);
+  gr.addColorStop(.45,`rgba(${col},.28)`);
+  gr.addColorStop(1,`rgba(${col},0)`);
+  g.fillStyle=gr;g.fillRect(0,0,36,36);
+  return c;
+ }));
+}
+function nyBuild2027Pts(){
+ const c=document.createElement('canvas');c.width=320;c.height=120;
+ const g=c.getContext('2d');
+ g.font='700 84px Georgia,"PingFang SC","Microsoft YaHei",sans-serif';
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
+ g.fillText('2027',160,62);
+ const d=g.getImageData(0,0,320,120).data,raw=[];
+ for(let y=0;y<120;y+=4)for(let x=0;x<320;x+=4)if(d[(y*320+x)*4+3]>140)raw.push([(x-160)/115,(y-62)/115]);
+ // Shuffle deterministically & keep ~125 crisp points
+ for(let i=raw.length-1;i>0;i--){const j=(i*73+19)%(i+1);[raw[i],raw[j]]=[raw[j],raw[i]]}
+ nyText2027Pts=raw.slice(0,125);
+}
 function nyResize(){
  nyW=innerWidth;nyH=innerHeight;
  nyDpr=Math.min(devicePixelRatio||1,nyMobile()?1.5:2);
  nyCanvas.width=Math.max(1,Math.round(nyW*nyDpr));
  nyCanvas.height=Math.max(1,Math.round(nyH*nyDpr));
  ng.setTransform(nyDpr,0,0,nyDpr,0,0);
+ nyTrailCanvas.width=nyCanvas.width;
+ nyTrailCanvas.height=nyCanvas.height;
+ tg.setTransform(nyDpr,0,0,nyDpr,0,0);
  nyBg=ng.createLinearGradient(0,0,0,nyH);
- nyBg.addColorStop(0,'#060816');
- nyBg.addColorStop(.58,'#13112d');
- nyBg.addColorStop(1,'#23173a');
- nyDawn=ng.createRadialGradient(nyW*.5,nyH*1.02,0,nyW*.5,nyH*1.02,Math.max(nyW,nyH)*.62);
- nyDawn.addColorStop(0,'rgba(255,196,138,.18)');
- nyDawn.addColorStop(.38,'rgba(218,142,168,.08)');
+ nyBg.addColorStop(0,'#060818');
+ nyBg.addColorStop(.58,'#13112e');
+ nyBg.addColorStop(1,'#24173c');
+ nyDawn=ng.createRadialGradient(nyW*.5,nyH*1.03,0,nyW*.5,nyH*1.03,Math.max(nyW,nyH)*.66);
+ nyDawn.addColorStop(0,'rgba(255,192,130,.22)');
+ nyDawn.addColorStop(.38,'rgba(218,142,168,.1)');
  nyDawn.addColorStop(1,'rgba(20,16,38,0)');
 }
 function nyInitSky(){
- nyStars=Array.from({length:120},()=>({x:Math.random(),y:Math.random()*.78,r:.45+Math.random()*1.3,ph:Math.random()*TAU,sp:.6+Math.random()*1.3}));
- nyEmbers=Array.from({length:28},()=>({x:Math.random(),y:Math.random(),v:.014+Math.random()*.022,r:.7+Math.random()*1.4,ph:Math.random()*TAU}));
+ nyStars=Array.from({length:130},()=>({x:Math.random(),y:Math.random()*.82,r:.5+Math.random()*1.35,ph:Math.random()*TAU,sp:.65+Math.random()*1.4}));
+ nyMakeGlowSprites();
+ nyBuild2027Pts();
+}
+function nySafeTarget(){
+ if(nyOverlay.classList.contains('intro')||nyOverlay.classList.contains('sky-only')){
+  return {x:nyW*(.14+Math.random()*.72),y:nyH*(.14+Math.random()*.34)};
+ }
+ const card=nyOverlay.querySelector('.ny-card');
+ const rect=card?card.getBoundingClientRect():null;
+ const leftMargin=rect?rect.left:0;
+ const rightMargin=rect?nyW-rect.right:0;
+ if(nyW>=760&&leftMargin>=130&&rightMargin>=130){
+  if(Math.random()<.72){
+   const onLeft=Math.random()<.5;
+   const x=onLeft?clamp(leftMargin*(.25+Math.random()*.55),65,leftMargin-32):clamp(rect.right+rightMargin*(.2+Math.random()*.55),rect.right+32,nyW-65);
+   return {x,y:nyH*(.14+Math.random()*.42)};
+  }
+  return {x:nyW*(.18+Math.random()*.64),y:nyH*(.08+Math.random()*.16)};
+ }
+ // Narrow mobile viewport: focus upper sky band & upper corners
+ const zone=Math.random();
+ if(zone<.35)return {x:nyW*(.12+Math.random()*.2),y:nyH*(.1+Math.random()*.18)};
+ if(zone<.7)return {x:nyW*(.68+Math.random()*.2),y:nyH*(.1+Math.random()*.18)};
+ return {x:nyW*(.2+Math.random()*.6),y:nyH*(.08+Math.random()*.18)};
+}
+function nyPickStyle(){
+ const r=Math.random();
+ if(r<.30)return 'willow';
+ if(r<.48)return 'chrysanthemum';
+ if(r<.66)return 'ring';
+ if(r<.84)return 'crackle';
+ if(r<.92)return 'heart';
+ return 'text2027';
 }
 function nySpawnBurst(x,y,style,paletteIdx){
- const pal=nyPalettes[paletteIdx!=null?paletteIdx:Math.floor(Math.random()*nyPalettes.length)];
- const cap=nyMobile()?520:950;
- const base=style==='willow'?62:style==='heart'?54:style==='ring'?64:68;
- const avail=Math.max(18,Math.min(base,cap-nySparks.length));
- const colAt=k=>pal[k%pal.length];
- if(style==='heart'){
+ const palIdx=paletteIdx!=null?paletteIdx:(style==='willow'?0:Math.floor(Math.random()*nyPalettes.length));
+ const pal=nyPalettes[palIdx];
+ const unit=Math.min(nyW,nyH);
+ const power=clamp(unit/760,.68,1.18);
+ const cap=nyMobile()?650:1150;
+ const want=style==='text2027'?nyText2027Pts.length:style==='willow'?76:style==='heart'?68:style==='crackle'?64:style==='ring'?76:78;
+ const avail=Math.max(24,Math.min(want,cap-nySparks.length));
+ const cIdx=k=>k%3;
+ if(style==='text2027'&&nyText2027Pts.length){
+  const scale=clamp(unit*.26,115,215);
+  for(let i=0;i<Math.min(avail,nyText2027Pts.length);i++){
+   const [ox,oy]=nyText2027Pts[i];
+   nySparks.push({x:x+ox*scale*.16,y:y+oy*scale*.16,vx:ox*scale*.048+(Math.random()-.5)*.08,vy:oy*scale*.048+(Math.random()-.5)*.08,drag:.938,grav:.009,life:1,decay:.0055+Math.random()*.003,r:1.7+Math.random()*.9,palIdx,ci:i%2,color:pal[i%2],twinkle:true,glow:1.15});
+  }
+ }else if(style==='heart'){
   for(let i=0;i<avail;i++){
    const t=(i/avail)*TAU,vx=16*Math.sin(t)**3,vy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-   const sp=.155+Math.random()*.028;
-   nySparks.push({x,y,px:x,py:y,vx:vx*sp,vy:vy*sp,drag:.972,grav:.026,life:1,decay:.008+Math.random()*.005,r:1.5+Math.random()*1.1,color:colAt(i%2?1:0),twinkle:true});
+   const sp=(.165+Math.random()*.022)*power;
+   nySparks.push({x,y,vx:vx*sp,vy:vy*sp,drag:.968,grav:.018,life:1,decay:.0075+Math.random()*.004,r:1.55+Math.random()*.9,palIdx,ci:i%2?1:0,color:pal[i%2?1:0],twinkle:true,glow:1.05});
   }
  }else if(style==='ring'){
   const outer=Math.round(avail*.62),inner=avail-outer;
   for(let i=0;i<outer;i++){
-   const a=(i/outer)*TAU+(Math.random()-.5)*.04,sp=2.8+Math.random()*.35;
-   nySparks.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.972,grav:.032,life:1,decay:.009+Math.random()*.004,r:1.4+Math.random()*.9,color:pal[0],twinkle:i%4===0});
+   const a=(i/outer)*TAU+(Math.random()-.5)*.03,sp=(2.85+Math.random()*.32)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.026,life:1,decay:.0082+Math.random()*.004,r:1.45+Math.random()*.85,palIdx,ci:0,color:pal[0],twinkle:i%4===0,glow:.95});
   }
   for(let i=0;i<inner;i++){
-   const a=(i/inner)*TAU+(Math.random()-.5)*.08,sp=1.55+Math.random()*.35;
-   nySparks.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.03,life:1,decay:.011+Math.random()*.005,r:1.2+Math.random()*.8,color:pal[1],twinkle:true});
+   const a=(i/inner)*TAU+(Math.random()-.5)*.06,sp=(1.55+Math.random()*.28)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.024,life:1,decay:.0095+Math.random()*.004,r:1.25+Math.random()*.8,palIdx,ci:1,color:pal[1],twinkle:true,glow:.9});
+  }
+ }else if(style==='crackle'){
+  for(let i=0;i<avail;i++){
+   const a=(i/avail)*TAU+(Math.random()-.5)*.09,sp=(1.5+Math.random()*2.55)*power;
+   const willPop=i%7===0&&sp>2.0*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.028,life:1,decay:willPop?.021:.0085+Math.random()*.0045,r:willPop?2.0:1.35+Math.random()*.9,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:true,glow:willPop?1.3:.95,pop:willPop});
   }
  }else if(style==='willow'){
   for(let i=0;i<avail;i++){
-   const a=Math.random()*TAU,sp=(.65+Math.random()*2.55);
-   nySparks.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.35,drag:.964,grav:.052,life:1,decay:.0055+Math.random()*.004,r:1.25+Math.random()*.9,color:pal[i%3===0?0:1],twinkle:true});
+   const a=Math.random()*TAU,sp=(.8+Math.random()*2.6)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.35,drag:.96,grav:.044,life:1,decay:.0052+Math.random()*.0036,r:1.3+Math.random()*.85,palIdx,ci:i%3===0?0:1,color:pal[i%3===0?0:1],twinkle:true,glow:1.05});
   }
  }else{
   for(let i=0;i<avail;i++){
-   const a=(i/avail)*TAU+(Math.random()-.5)*.12,sp=1.2+Math.random()*2.7;
-   nySparks.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.971,grav:.034,life:1,decay:.0085+Math.random()*.0055,r:1.3+Math.random()*1.1,color:colAt(i),twinkle:Math.random()<.35});
+   const a=(i/avail)*TAU+(Math.random()-.5)*.1,sp=(1.35+Math.random()*2.65)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.028,life:1,decay:.008+Math.random()*.0045,r:1.4+Math.random()*.95,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:Math.random()<.4,glow:1.0});
   }
  }
- // Subtle glowing burst flash ripple
- nyRipples.push({x,y,r:6,max:62,alpha:.38,color:pal[1]});
+ // Soft burst flash ripple on trail canvas
+ nyRipples.push({x,y,r:6,max:56*power,alpha:.52,color:pal[1]});
+}
+function nySpawnSecondaryPop(x,y,palIdx){
+ const pal=nyPalettes[palIdx];
+ const n=9;
+ for(let i=0;i<n;i++){
+  const a=(i/n)*TAU+Math.random()*.25,sp=.9+Math.random()*1.15;
+  nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.95,grav:.034,life:.92,decay:.016+Math.random()*.008,r:1.15+Math.random()*.6,palIdx,ci:0,color:pal[0],twinkle:true,glow:.88});
+ }
+}
+function nySpawnMeteor(){
+ const fromRight=Math.random()<.72;
+ const x=fromRight?nyW*(.55+Math.random()*.4):nyW*(.05+Math.random()*.4);
+ const y=nyH*(.04+Math.random()*.24);
+ const vx=(fromRight?-1:1)*(4.8+Math.random()*2.8);
+ const vy=1.9+Math.random()*1.6;
+ nyMeteors.push({x,y,vx,vy,life:1,decay:.014+Math.random()*.008,len:62+Math.random()*54});
 }
 function launchFirework(tx,ty,style,paletteIdx,fast){
  if(!nyOpen)return;
- const styles=['chrysanthemum','willow','ring','heart'];
- const chosenStyle=style||styles[Math.floor(Math.random()*(Math.random()<.16?4:3))];
- const palIdx=paletteIdx!=null?paletteIdx:Math.floor(Math.random()*nyPalettes.length);
- if(reducedWish()){nySpawnBurst(tx,ty,chosenStyle,palIdx);nyDrawStatic();return}
- const sx=clamp(tx+(Math.random()-.5)*nyW*.16,nyW*.1,nyW*.9);
+ const chosenStyle=style||nyPickStyle();
+ const palIdx=paletteIdx!=null?paletteIdx:(chosenStyle==='willow'?0:Math.floor(Math.random()*nyPalettes.length));
+ const sx=clamp(tx+(Math.random()-.5)*nyW*.16,nyW*.08,nyW*.92);
  const sy=nyH+12;
- const dur=fast?.36+Math.random()*.1:.62+Math.random()*.2;
- nyRockets.push({sx,sy,tx,ty,cx:mix(sx,tx,.5)+(Math.random()-.5)*38,cy:mix(sy,ty,.36),t:0,dur,style:chosenStyle,paletteIdx:palIdx,color:nyPalettes[palIdx][0],px:sx,py:sy});
+ const dur=fast?.30+Math.random()*.1:.56+Math.random()*.18;
+ nyRockets.push({sx,sy,tx,ty,cx:mix(sx,tx,.5)+(Math.random()-.5)*36,cy:mix(sy,ty,.36),t:0,dur,style:chosenStyle,paletteIdx:palIdx,color:nyPalettes[palIdx][0]});
 }
 function nySalvo(count=3,special=false){
  for(let i=0;i<count;i++){
   const timer=setTimeout(()=>{
    if(!nyOpen)return;
-   const tx=nyW*(.16+.68*((i+.5)/count)+(Math.random()-.5)*.08);
-   const ty=nyH*(.14+Math.random()*.32);
-   launchFirework(tx,ty,special?(i===1?'heart':'willow'):undefined,special?0:undefined,i===0);
-  },i*240);
+   const pt=nySafeTarget();
+   const st=special?(i===0?'willow':i===1?'heart':'text2027'):undefined;
+   const pi=special?(i%2===0?0:1):undefined;
+   launchFirework(pt.x,pt.y,st,pi,i===0);
+  },i*260);
   nyOpeningTimers.push(timer);
  }
-}
-function nyDrawStatic(){
- ng.globalCompositeOperation='source-over';ng.globalAlpha=1;
- ng.fillStyle=nyBg;ng.fillRect(0,0,nyW,nyH);
- ng.fillStyle=nyDawn;ng.fillRect(0,0,nyW,nyH);
- for(const s of nyStars){ng.globalAlpha=.35;ng.fillStyle='#fff4e6';ng.fillRect(s.x*nyW,s.y*nyH,s.r,s.r)}
- for(const sp of nySparks){ng.globalAlpha=sp.life;ng.fillStyle=sp.color;ng.beginPath();ng.arc(sp.x,sp.y,sp.r,0,TAU);ng.fill()}
- ng.globalAlpha=1;
 }
 function nyStep(now){
  if(!nyOpen)return;
@@ -640,74 +787,103 @@ function nyStep(now){
  const dt=nyLast?Math.min(48,now-nyLast):16.7;
  nyLast=now;
  const k=dt/16.67,sec=now/1000;
- if(!reducedWish()&&now>=nyNextLaunch){
-  const tx=nyW*(.12+Math.random()*.76),ty=nyH*(.12+Math.random()*.38);
-  launchFirework(tx,ty);
-  nyNextLaunch=now+1700+Math.random()*1300;
+ if(now>=nyNextLaunch&&!nyOverlay.classList.contains('intro')){
+  const pt=nySafeTarget();
+  launchFirework(pt.x,pt.y);
+  nyNextLaunch=now+1350+Math.random()*1150;
  }
+ if(now>=nyNextMeteor){
+  nySpawnMeteor();
+  nyNextMeteor=now+4200+Math.random()*3600;
+ }
+ // 1. Draw sky, horizon glow, stars & meteors cleanly on main canvas
  ng.globalCompositeOperation='source-over';
  ng.globalAlpha=1;
- ng.fillStyle=nyBg;
- ng.fillRect(0,0,nyW,nyH);
- ng.fillStyle=nyDawn;
- ng.fillRect(0,0,nyW,nyH);
+ ng.fillStyle=nyBg;ng.fillRect(0,0,nyW,nyH);
+ ng.fillStyle=nyDawn;ng.fillRect(0,0,nyW,nyH);
  for(const s of nyStars){
-  ng.globalAlpha=.18+.42*(.5+.5*Math.sin(sec*s.sp+s.ph));
-  ng.fillStyle='#fff4e6';
+  ng.globalAlpha=.22+.48*(.5+.5*Math.sin(sec*s.sp+s.ph));
+  ng.fillStyle='#fff6ea';
   ng.fillRect(s.x*nyW,s.y*nyH,s.r,s.r);
  }
- for(const e of nyEmbers){
-  const ey=((e.y-sec*e.v)%1+1)%1;
-  const ex=(e.x+Math.sin(sec*.5+e.ph)*.018)*nyW;
-  ng.globalAlpha=Math.sin(ey*Math.PI)*.32;
-  ng.fillStyle='#ffdca0';
-  ng.beginPath();ng.arc(ex,ey*nyH,e.r,0,TAU);ng.fill();
+ ng.lineCap='round';
+ for(let i=nyMeteors.length-1;i>=0;i--){
+  const m=nyMeteors[i];
+  m.x+=m.vx*k;m.y+=m.vy*k;m.life-=m.decay*k;
+  if(m.life<=0){nyMeteors.splice(i,1);continue}
+  const norm=Math.hypot(m.vx,m.vy)||1,tx=m.x-m.vx/norm*m.len,ty=m.y-m.vy/norm*m.len;
+  const gr=ng.createLinearGradient(m.x,m.y,tx,ty);
+  gr.addColorStop(0,`rgba(255,248,232,${m.life*.9})`);
+  gr.addColorStop(1,'rgba(255,230,210,0)');
+  ng.globalAlpha=1;ng.strokeStyle=gr;ng.lineWidth=1.7;
+  ng.beginPath();ng.moveTo(m.x,m.y);ng.lineTo(tx,ty);ng.stroke();
  }
- ng.globalCompositeOperation='lighter';
- for(let i=nyRipples.length-1;i>=0;i--){
-  const rp=nyRipples[i];
-  rp.r+=dt*.085;
-  rp.alpha-=dt*.00085;
-  if(rp.alpha<=0||rp.r>=rp.max){nyRipples.splice(i,1);continue}
-  ng.globalAlpha=rp.alpha;
-  ng.strokeStyle=rp.color;
-  ng.lineWidth=1.2;
-  ng.beginPath();ng.arc(rp.x,rp.y,rp.r,0,TAU);ng.stroke();
- }
+ // 2. Fade offscreen firework trail canvas gently for silky long trails
+ const fadeAlpha=clamp(1-Math.pow(.86,k),.06,.36);
+ tg.globalCompositeOperation='destination-out';
+ tg.fillStyle=`rgba(0,0,0,${fadeAlpha})`;
+ tg.fillRect(0,0,nyW,nyH);
+ tg.globalCompositeOperation='lighter';
+ tg.lineCap='round';
  for(let i=nyRockets.length-1;i>=0;i--){
   const r=nyRockets[i];
-  r.px=mix(mix(r.sx,r.cx,r.t),mix(r.cx,r.tx,r.t),r.t);
-  r.py=mix(mix(r.sy,r.cy,r.t),mix(r.cy,r.ty,r.t),r.t);
+  const u0=r.t;
   r.t+=dt/(r.dur*1000);
   if(r.t>=1){
    nySpawnBurst(r.tx,r.ty,r.style,r.paletteIdx);
    nyRockets.splice(i,1);
    continue;
   }
-  const u=r.t,x=mix(mix(r.sx,r.cx,u),mix(r.cx,r.tx,u),u),y=mix(mix(r.sy,r.cy,u),mix(r.cy,r.ty,u),u);
-  ng.globalAlpha=.85;ng.strokeStyle=r.color;ng.lineWidth=2;
-  ng.beginPath();ng.moveTo(r.px,r.py);ng.lineTo(x,y);ng.stroke();
-  ng.globalAlpha=1;ng.fillStyle='#fff9eb';
-  ng.beginPath();ng.arc(x,y,2.2,0,TAU);ng.fill();
+  const u1=r.t;
+  const px=mix(mix(r.sx,r.cx,u0),mix(r.cx,r.tx,u0),u0),py=mix(mix(r.sy,r.cy,u0),mix(r.cy,r.ty,u0),u0);
+  const x=mix(mix(r.sx,r.cx,u1),mix(r.cx,r.tx,u1),u1),y=mix(mix(r.sy,r.cy,u1),mix(r.cy,r.ty,u1),u1);
+  tg.globalAlpha=.92;tg.strokeStyle=r.color;tg.lineWidth=2.1;
+  tg.beginPath();tg.moveTo(px,py);tg.lineTo(x,y);tg.stroke();
+  const sp=nyGlowSprites[r.paletteIdx][0];
+  tg.globalAlpha=.95;tg.drawImage(sp,x-9,y-9,18,18);
  }
- ng.lineCap='round';
  for(let i=nySparks.length-1;i>=0;i--){
-  const sp=nySparks[i];
-  sp.px=sp.x;sp.py=sp.y;
-  const d=Math.pow(sp.drag,k);
-  sp.vx*=d;sp.vy=sp.vy*d+sp.grav*k;
-  sp.x+=sp.vx*k;sp.y+=sp.vy*k;
-  sp.life-=sp.decay*k;
-  if(sp.life<=0){nySparks.splice(i,1);continue}
-  const flick=sp.twinkle&&Math.random()<.22?.4:1;
-  const a=clamp(sp.life*flick,0,1);
-  ng.globalAlpha=a*.78;ng.strokeStyle=sp.color;ng.lineWidth=sp.r*1.15;
-  ng.beginPath();ng.moveTo(sp.px,sp.py);ng.lineTo(sp.x,sp.y);ng.stroke();
-  ng.globalAlpha=a;ng.fillStyle=sp.life>.65?'#fff8eb':sp.color;
-  ng.beginPath();ng.arc(sp.x,sp.y,sp.r*.62,0,TAU);ng.fill();
+  const s=nySparks[i];
+  const px=s.x,py=s.y;
+  const d=Math.pow(s.drag,k);
+  s.vx*=d;s.vy=s.vy*d+s.grav*k;
+  s.x+=s.vx*k;s.y+=s.vy*k;
+  s.life-=s.decay*k;
+  if(s.life<=0){
+   if(s.pop&&nySparks.length<(nyMobile()?640:1120))nySpawnSecondaryPop(s.x,s.y,s.palIdx);
+   nySparks.splice(i,1);
+   continue;
+  }
+  const flick=s.twinkle&&Math.random()<.2?.42:1;
+  const a=clamp(s.life*flick,0,1);
+  tg.globalAlpha=a*.72;tg.strokeStyle=s.color;tg.lineWidth=s.r*1.05;
+  tg.beginPath();tg.moveTo(px,py);tg.lineTo(s.x,s.y);tg.stroke();
+  const sprite=nyGlowSprites[s.palIdx][s.ci];
+  const gs=(8+s.r*5.2)*(s.glow||1);
+  tg.globalAlpha=a*.78;tg.drawImage(sprite,s.x-gs/2,s.y-gs/2,gs,gs);
+  tg.globalAlpha=a;tg.fillStyle=s.life>.62?'#fffaf0':s.color;
+  tg.beginPath();tg.arc(s.x,s.y,s.r*.56,0,TAU);tg.fill();
  }
+ // 3. Composite glowing trails + tap ripples onto main canvas
+ ng.globalCompositeOperation='lighter';
  ng.globalAlpha=1;
- ng.globalCompositeOperation='source-over';
+ ng.drawImage(nyTrailCanvas,0,0,nyW,nyH);
+ for(let i=nyRipples.length-1;i>=0;i--){
+  const rp=nyRipples[i];
+  rp.r+=dt*.095;
+  rp.alpha-=dt*.00095;
+  if(rp.alpha<=0||rp.r>=rp.max){nyRipples.splice(i,1);continue}
+  ng.globalAlpha=rp.alpha;ng.strokeStyle=rp.color;ng.lineWidth=1.4;
+  ng.beginPath();ng.arc(rp.x,rp.y,rp.r,0,TAU);ng.stroke();
+ }
+ ng.globalAlpha=1;ng.globalCompositeOperation='source-over';
+}
+function finishNyIntro(){
+ clearTimeout(nyIntroTimer);nyIntroTimer=0;
+ if(!nyOpen||!nyOverlay.classList.contains('intro'))return;
+ nyOverlay.classList.remove('intro');
+ nyNextLaunch=performance.now()+900;
+ $('nyTitle').focus({preventScroll:true});
 }
 function nySwitchTab(tab){
  const isLetter=tab==='letter';
@@ -716,83 +892,131 @@ function nySwitchTab(tab){
  $('nyPanelLetter').hidden=!isLetter;
  $('nyPanelFortune').hidden=isLetter;
 }
-function nyUpdateProgress(){
- $('nyProgress').textContent=`已收集 ${nyCollected.size} / ${nyFortunes.length} 支新年签`;
+function nyShowFortune(idx,animate){
+ const f=nyFortunes[idx],slip=$('nySlip');
+ nyActiveIndex=idx;
+ $('nyGrade').textContent=f.grade;
+ $('nyQuote').textContent=f.quote;
+ $('nyBody').textContent=f.body;
+ slip.classList.toggle('special',!!f.special);
+ if(animate){slip.classList.remove('reveal');void slip.offsetWidth;slip.classList.add('reveal')}
+ nyRenderGallery();
 }
-function nyNextFortuneIndex(){
- if(!nyBag.length){
-  nyBag=nyFortunes.map((_,i)=>i);
-  for(let i=nyBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[nyBag[i],nyBag[j]]=[nyBag[j],nyBag[i]]}
+function nyRenderGallery(){
+ const box=$('nyGallery');
+ box.replaceChildren();
+ let normalGot=0,hiddenGot=0;
+ for(let i=0;i<nyNormalCount;i++)if(nyCollected.has(i))normalGot++;
+ for(let i=nyNormalCount;i<nyFortunes.length;i++)if(nyCollected.has(i))hiddenGot++;
+ $('nyProgress').textContent=hiddenGot>0
+  ?`已收集 ${normalGot} / ${nyNormalCount} 支新年签 · ✦ 隐藏签 ${hiddenGot}`
+  :`已收集 ${normalGot} / ${nyNormalCount} 支新年签`;
+ for(let i=0;i<nyNormalCount;i++){
+  const got=nyCollected.has(i),b=document.createElement('button');
+  b.type='button';
+  b.className='ny-chip'+(got?' collected':'')+(nyActiveIndex===i?' active':'');
+  b.textContent=got?nyFortunes[i].tag:'？';
+  b.disabled=!got;
+  if(got)b.onclick=()=>nyShowFortune(i,true);
+  box.append(b);
  }
- return nyBag.pop();
+ // Only reveal hidden fortune pills after they have actually been drawn!
+ for(let i=nyNormalCount;i<nyFortunes.length;i++){
+  if(!nyCollected.has(i))continue;
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='ny-chip special collected'+(nyActiveIndex===i?' active':'');
+  b.textContent='✦ '+nyFortunes[i].tag;
+  b.onclick=()=>nyShowFortune(i,true);
+  box.append(b);
+ }
+}
+// True random gacha: draws 1..20 -> 2.7% hidden; after 20 -> +2.7% per draw; equal weight within pool.
+function nyRollFortuneIndex(){
+ nyDraws++;
+ const pHidden=nyDraws<=20?0.027:Math.min(1,0.027*(nyDraws-19));
+ if(Math.random()<pHidden)return Math.random()<0.5?7:8;
+ return Math.floor(Math.random()*nyNormalCount);
+}
+function nyFinishReveal(){
+ clearTimeout(nyPhaseTimer);clearTimeout(nyRevealTimer);nyPhaseTimer=nyRevealTimer=0;
+ if(!nyDrawing)return;
+ nyDrawing=false;
+ const tube=$('nyTube'),btn=$('nyDrawBtn');
+ tube.classList.remove('shaking','rising');
+ const idx=nyPendingIdx>=0?nyPendingIdx:nyRollFortuneIndex();
+ nyPendingIdx=-1;
+ const isNew=!nyCollected.has(idx);
+ const f=nyFortunes[idx];
+ nyCollected.add(idx);
+ nyShowFortune(idx,true);
+ btn.textContent='再摇一支 ✦';
+ if(f.special){
+  toast(isNew?'✦ 惊喜掉落：解锁隐藏签！':'✦ 再次抽中隐藏签！');
+  launchFirework(nyW*(nyW>=760?.18:.24),nyH*.24,'willow',0,true);
+  launchFirework(nyW*(nyW>=760?.82:.76),nyH*.22,idx===7?'text2027':'heart',1,true);
+ }else{
+  const pt=nySafeTarget();
+  launchFirework(pt.x,pt.y,undefined,undefined,true);
+ }
 }
 function drawNyFortune(){
- if(nyDrawing)return;
+ // Clicking a second time during the tube animation skips straight to the reveal!
+ if(nyDrawing){nyFinishReveal();return}
  nyDrawing=true;
- const slip=$('nySlip'),btn=$('nyDrawBtn');
- btn.disabled=true;
- slip.classList.remove('special','shaking');
- const reveal=()=>{
-  const idx=nyNextFortuneIndex(),f=nyFortunes[idx];
-  const prevSize=nyCollected.size;
-  nyCollected.add(idx);
-  $('nyGrade').textContent=f.grade;
-  $('nyQuote').textContent=f.quote;
-  $('nyBody').textContent=f.body;
-  slip.classList.toggle('special',!!f.special);
-  slip.classList.remove('shaking');
-  nyUpdateProgress();
-  btn.textContent=nyCollected.size===nyFortunes.length?'再摇一支新年签 ✦':'再摇一支 ✦';
-  btn.disabled=false;
-  nyDrawing=false;
-  if(nyCollected.size===nyFortunes.length&&prevSize<nyFortunes.length){
-   nySalvo(5,true);
-   toast('已集齐全部 8 支 2027 新年签，愿你万事胜意 ✦');
-  }else if(f.special){
-   launchFirework(nyW*.32,nyH*.26,'willow',0,true);
-   launchFirework(nyW*.68,nyH*.24,'heart',1,true);
-  }else{
-   launchFirework(nyW*(.25+Math.random()*.5),nyH*(.18+Math.random()*.2),undefined,undefined,true);
-  }
- };
- if(reducedWish()){reveal();return}
- void slip.offsetWidth;
- slip.classList.add('shaking');
- nyDrawTimer=setTimeout(reveal,580);
+ nyPendingIdx=nyRollFortuneIndex();
+ const tube=$('nyTube'),btn=$('nyDrawBtn');
+ btn.textContent='再次点击跳过动画 ✦';
+ tube.classList.remove('shaking','rising');
+ void tube.offsetWidth;
+ tube.classList.add('shaking');
+ nyPhaseTimer=setTimeout(()=>{
+  if(!nyDrawing)return;
+  tube.classList.remove('shaking');
+  tube.classList.add('rising');
+ },460);
+ nyRevealTimer=setTimeout(()=>{
+  nyFinishReveal();
+ },780);
 }
 function openNewYear(){
- if(!$('wishOverlay').hidden)return;
- if(nyOpen)return;
+ if(!$('wishOverlay').hidden||nyOpen)return;
  nyOpen=true;
  secretFlight=null;secretPetalHit=secretOrnamentHit=null;
  nyOverlay.classList.remove('sky-only');
+ nyOverlay.classList.add('intro');
  $('nySkyToggle').setAttribute('aria-pressed','false');
  $('nySkyToggle').textContent='纯净看烟花';
  nySwitchTab('letter');
+ nyRenderGallery();
  nyOverlay.hidden=false;
  nyResize();
+ tg.clearRect(0,0,nyW,nyH);
  if(!nyStars.length)nyInitSky();
- nyRockets.length=0;nySparks.length=0;nyRipples.length=0;
- nyLast=0;nyNextLaunch=performance.now()+2600;
+ nyRockets.length=0;nySparks.length=0;nyRipples.length=0;nyMeteors.length=0;
+ nyLast=0;nyNextLaunch=performance.now()+3600;nyNextMeteor=performance.now()+1800;
  nyOpeningTimers.forEach(clearTimeout);nyOpeningTimers=[];
- if(reducedWish()){
-  nySpawnBurst(nyW*.28,nyH*.26,'willow',0);
-  nySpawnBurst(nyW*.72,nyH*.22,'ring',1);
-  nyDrawStatic();
- }else{
-  nySalvo(3,false);
-  nyFrame=requestAnimationFrame(nyStep);
- }
- $('nyTitle').focus({preventScroll:true});
+ clearTimeout(nyIntroTimer);
+ // Choreographed 3s intro fireworks
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.25,nyH*.34,'willow',0,true),40));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.75,nyH*.31,'ring',1,true),420));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.5,nyH*.26,'text2027',0,true),880));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.36,nyH*.22,'crackle',2,true),1650));
+ nyIntroTimer=setTimeout(finishNyIntro,3200);
+ nyFrame=requestAnimationFrame(nyStep);
 }
 function closeNewYear(){
  if(!nyOpen)return;
  nyOpen=false;
  cancelAnimationFrame(nyFrame);nyFrame=0;
  nyOpeningTimers.forEach(clearTimeout);nyOpeningTimers=[];
- clearTimeout(nyDrawTimer);nyDrawing=false;$('nyDrawBtn').disabled=false;
+ clearTimeout(nyIntroTimer);nyIntroTimer=0;
+ clearTimeout(nyPhaseTimer);clearTimeout(nyRevealTimer);nyPhaseTimer=nyRevealTimer=0;
+ nyDrawing=false;nyPendingIdx=-1;
+ $('nyTube').classList.remove('shaking','rising');
+ $('nyDrawBtn').textContent='摇一支新年签 ✦';
  nyOverlay.hidden=true;
- nyOverlay.classList.remove('sky-only');
+ nyOverlay.classList.remove('sky-only','intro');
  if(/^#(newyear|2027)$/i.test(location.hash)){
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  }
@@ -804,10 +1028,13 @@ function closeNewYear(){
 }
 $('newYearEntry').onclick=openNewYear;
 $('closeNewYear').onclick=closeNewYear;
+$('nySkipIntro').onclick=finishNyIntro;
 $('nyTabLetter').onclick=()=>nySwitchTab('letter');
 $('nyTabFortune').onclick=()=>nySwitchTab('fortune');
 $('nyGoFortune').onclick=()=>nySwitchTab('fortune');
 $('nyDrawBtn').onclick=drawNyFortune;
+$('nyTube').onclick=drawNyFortune;
+$('nyTube').onkeydown=e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();drawNyFortune()}};
 $('nyBurstBtn').onclick=()=>nySalvo(3,false);
 $('nySkyToggle').onclick=()=>{
  const on=nyOverlay.classList.toggle('sky-only');
@@ -815,13 +1042,14 @@ $('nySkyToggle').onclick=()=>{
  $('nySkyToggle').textContent=on?'显示卡片':'纯净看烟花';
 };
 $('nyMusicBtn').onclick=()=>$('musicBtn').click();
-nyCanvas.addEventListener('pointerdown',e=>{
+nyOverlay.addEventListener('pointerdown',e=>{
  if(!nyOpen)return;
- const rect=nyCanvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
- nyRipples.push({x,y,r:4,max:42,alpha:.7,color:'#ffe0a8'});
+ if(e.target.closest('.ny-topbar,.ny-card,#nySkipIntro,button'))return;
+ const x=e.clientX,y=e.clientY;
+ nyRipples.push({x,y,r:4,max:42,alpha:.78,color:'#ffe0a8'});
  launchFirework(x,y,undefined,undefined,true);
 });
-window.addEventListener('resize',()=>{if(nyOpen){nyResize();if(reducedWish())nyDrawStatic()}});
+window.addEventListener('resize',()=>{if(nyOpen)nyResize()});
 function checkNyHash(){if(/^#(newyear|2027)$/i.test(location.hash))openNewYear()}
 window.addEventListener('hashchange',checkNyHash);
 
