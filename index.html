@@ -83,7 +83,7 @@
 #newYearOverlay.intro .ny-topbar,#newYearOverlay.intro .ny-footer-hint{opacity:0;pointer-events:none}
 .ny-topbar,.ny-footer-hint{transition:opacity .5s ease}
 
-.ny-intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease}
+.ny-intro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26vh 24px 24px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s ease}
 #newYearOverlay.intro .ny-intro{opacity:1;visibility:visible}
 .ny-intro-years{display:flex;align-items:center;gap:16px;font-family:Georgia,"Songti SC",serif;font-size:clamp(34px,9vw,68px);letter-spacing:.08em;line-height:1}
 .ny-intro-old{color:rgba(226,216,238,.52);animation:nyOldFade 2.6s ease forwards}
@@ -588,13 +588,12 @@ let textTimer;for(const k of fields){$(k).addEventListener(['theme','quality','p
 $('save').onclick=()=>{try{localStorage.setItem(storageKey,JSON.stringify(cfg));toast('已保存到此浏览器')}catch{toast('本地存储空间不足，请导出专属 HTML')}};$('exportJSON').onclick=()=>download('mumu-config.json',JSON.stringify(cfg,null,2),'application/json');$('exportHTML').onclick=()=>{const json=JSON.stringify(cfg).replace(/</g,'\\u003c');const html=originalHTML.replace(/(<script id="embedded-config" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);download('mumu-winter.html',html,'text/html;charset=utf-8')};$('importJSON').onclick=()=>$('configInput').click();$('configInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||Array.isArray(data))throw Error();stopMusic();cfg=sanitize(data);applyConfig();toast('配置已导入')}catch{toast('配置文件无效')}};$('reset').onclick=()=>{if(!confirm('恢复初始配色、文字、照片和音乐？'))return;stopMusic();cfg=sanitize(defaults);try{localStorage.removeItem(storageKey)}catch{}applyConfig();replay();toast('已恢复初始设置')};function applyConfig(){sync();sprites();resize();rebuildText();refreshPhotos()}
 // 2027 New Year romantic fireworks, 3s intro, shooting stars & 2.7% gacha fortune draw.
 const nyOverlay=$('newYearOverlay'),nyCanvas=$('nyCanvas'),ng=nyCanvas.getContext('2d',{alpha:false});
-const nyTrailCanvas=document.createElement('canvas'),tg=nyTrailCanvas.getContext('2d');
 const nyPalettes=[
- ['#fff5dc','#ffd68a','#f2a556'], // champagne gold willow
- ['#fff0f5','#ffb5d2','#e879a8'], // sakura rose
- ['#f5eeff','#cbb7ff','#917bf5'], // starlight lavender
- ['#eefaff','#a8dcff','#70b3f2'], // dawn sky blue
- ['#fff2e8','#ffc4a3','#f28d82']  // warm peach coral
+ ['#ffd166','#ff9e3d','#ff6f3c'], // molten champagne-gold willow
+ ['#ff85b3','#ff4f8b','#ffb8d9'], // sakura rose
+ ['#b892ff','#8c63ff','#e2b8ff'], // starlight violet
+ ['#66ccff','#3b9eff','#b5e8ff'], // Haru clear sky blue
+ ['#ff9a76','#ff6b6b','#ffd099']  // warm peach coral
 ];
 const nyNormalCount=7;
 const nyFortunes=[
@@ -614,29 +613,38 @@ let nyStars=[],nyMeteors=[],nyRockets=[],nySparks=[],nyRipples=[],nyCollected=ne
 let nyDraws=0,nyDrawing=false,nyPendingIdx=-1,nyPhaseTimer=0,nyRevealTimer=0,nyOpeningTimers=[],nyIntroTimer=0;
 const nyMobile=()=>matchMedia('(pointer:coarse)').matches;
 function nyMakeGlowSprites(){
+ // Pure colored soft radial halos (24x24) with no white blowout center
  nyGlowSprites=nyPalettes.map(pal=>pal.map(hex=>{
-  const c=document.createElement('canvas');c.width=c.height=36;
+  const c=document.createElement('canvas');c.width=c.height=24;
   const g=c.getContext('2d'),col=rgb(hex).join(',');
-  const gr=g.createRadialGradient(18,18,0,18,18,18);
-  gr.addColorStop(0,'rgba(255,255,255,1)');
-  gr.addColorStop(.18,`rgba(${col},.92)`);
-  gr.addColorStop(.45,`rgba(${col},.28)`);
+  const gr=g.createRadialGradient(12,12,0,12,12,12);
+  gr.addColorStop(0,`rgba(${col},.82)`);
+  gr.addColorStop(.32,`rgba(${col},.32)`);
   gr.addColorStop(1,`rgba(${col},0)`);
-  g.fillStyle=gr;g.fillRect(0,0,36,36);
+  g.fillStyle=gr;g.fillRect(0,0,24,24);
   return c;
  }));
 }
 function nyBuild2027Pts(){
- const c=document.createElement('canvas');c.width=320;c.height=120;
+ const c=document.createElement('canvas');c.width=360;c.height=120;
  const g=c.getContext('2d');
- g.font='700 84px Georgia,"PingFang SC","Microsoft YaHei",sans-serif';
+ g.font='600 76px "PingFang SC","Microsoft YaHei",Arial,sans-serif';
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
- g.fillText('2027',160,62);
- const d=g.getImageData(0,0,320,120).data,raw=[];
- for(let y=0;y<120;y+=4)for(let x=0;x<320;x+=4)if(d[(y*320+x)*4+3]>140)raw.push([(x-160)/115,(y-62)/115]);
- // Shuffle deterministically & keep ~125 crisp points
- for(let i=raw.length-1;i>0;i--){const j=(i*73+19)%(i+1);[raw[i],raw[j]]=[raw[j],raw[i]]}
- nyText2027Pts=raw.slice(0,125);
+ g.fillText('2',64,62);
+ g.fillText('0',134,62);
+ g.fillText('2',204,62);
+ g.fillText('7',274,62);
+ const d=g.getImageData(0,0,360,120).data,raw=[];
+ for(let y=0;y<120;y+=4)for(let x=0;x<360;x+=4)if(d[(y*360+x)*4+3]>150)raw.push([(x-169)/140,(y-62)/140]);
+ // Even stride sampling so all four digits remain balanced and sharp
+ const maxPts=200;
+ if(raw.length>maxPts){
+  const out=[],step=raw.length/maxPts;
+  for(let i=0;i<maxPts;i++)out.push(raw[Math.floor(i*step)]);
+  nyText2027Pts=out;
+ }else{
+  nyText2027Pts=raw;
+ }
 }
 function nyResize(){
  nyW=innerWidth;nyH=innerHeight;
@@ -644,9 +652,6 @@ function nyResize(){
  nyCanvas.width=Math.max(1,Math.round(nyW*nyDpr));
  nyCanvas.height=Math.max(1,Math.round(nyH*nyDpr));
  ng.setTransform(nyDpr,0,0,nyDpr,0,0);
- nyTrailCanvas.width=nyCanvas.width;
- nyTrailCanvas.height=nyCanvas.height;
- tg.setTransform(nyDpr,0,0,nyDpr,0,0);
  nyBg=ng.createLinearGradient(0,0,0,nyH);
  nyBg.addColorStop(0,'#060818');
  nyBg.addColorStop(.58,'#13112e');
@@ -677,7 +682,6 @@ function nySafeTarget(){
   }
   return {x:nyW*(.18+Math.random()*.64),y:nyH*(.08+Math.random()*.16)};
  }
- // Narrow mobile viewport: focus upper sky band & upper corners
  const zone=Math.random();
  if(zone<.35)return {x:nyW*(.12+Math.random()*.2),y:nyH*(.1+Math.random()*.18)};
  if(zone<.7)return {x:nyW*(.68+Math.random()*.2),y:nyH*(.1+Math.random()*.18)};
@@ -696,59 +700,59 @@ function nySpawnBurst(x,y,style,paletteIdx){
  const palIdx=paletteIdx!=null?paletteIdx:(style==='willow'?0:Math.floor(Math.random()*nyPalettes.length));
  const pal=nyPalettes[palIdx];
  const unit=Math.min(nyW,nyH);
- const power=clamp(unit/760,.68,1.18);
- const cap=nyMobile()?650:1150;
- const want=style==='text2027'?nyText2027Pts.length:style==='willow'?76:style==='heart'?68:style==='crackle'?64:style==='ring'?76:78;
+ const power=clamp(unit/780,.72,1.12);
+ const cap=nyMobile()?700:1200;
+ const want=style==='text2027'?nyText2027Pts.length:style==='willow'?72:style==='heart'?64:style==='crackle'?60:style==='ring'?72:76;
  const avail=Math.max(24,Math.min(want,cap-nySparks.length));
  const cIdx=k=>k%3;
  if(style==='text2027'&&nyText2027Pts.length){
-  const scale=clamp(unit*.26,115,215);
-  for(let i=0;i<Math.min(avail,nyText2027Pts.length);i++){
+  const halfW=clamp(unit*.20,82,145);
+  const n=Math.min(nyText2027Pts.length,Math.max(80,cap-nySparks.length));
+  for(let i=0;i<n;i++){
    const [ox,oy]=nyText2027Pts[i];
-   nySparks.push({x:x+ox*scale*.16,y:y+oy*scale*.16,vx:ox*scale*.048+(Math.random()-.5)*.08,vy:oy*scale*.048+(Math.random()-.5)*.08,drag:.938,grav:.009,life:1,decay:.0055+Math.random()*.003,r:1.7+Math.random()*.9,palIdx,ci:i%2,color:pal[i%2],twinkle:true,glow:1.15});
+   nySparks.push({mode:'text',x,y,destX:x+ox*halfW,destY:y+oy*halfW,vx:0,vy:0,age:0,life:1,r:1.25+Math.random()*.3,palIdx,ci:i%3===0?0:1,color:i%3===0?'#ffe599':'#ffca6b',twinkle:true,ph:Math.random()*TAU,hist:[[x,y]],maxHist:3});
   }
  }else if(style==='heart'){
   for(let i=0;i<avail;i++){
    const t=(i/avail)*TAU,vx=16*Math.sin(t)**3,vy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-   const sp=(.165+Math.random()*.022)*power;
-   nySparks.push({x,y,vx:vx*sp,vy:vy*sp,drag:.968,grav:.018,life:1,decay:.0075+Math.random()*.004,r:1.55+Math.random()*.9,palIdx,ci:i%2?1:0,color:pal[i%2?1:0],twinkle:true,glow:1.05});
+   const sp=(.148+Math.random()*.018)*power;
+   nySparks.push({x,y,vx:vx*sp,vy:vy*sp,drag:.968,grav:.018,life:1,decay:.0085+Math.random()*.004,r:.95+Math.random()*.28,palIdx,ci:i%2?1:0,color:pal[i%2?1:0],twinkle:true,hist:[[x,y]],maxHist:5});
   }
  }else if(style==='ring'){
-  const outer=Math.round(avail*.62),inner=avail-outer;
+  const outer=Math.round(avail*.61),inner=avail-outer;
   for(let i=0;i<outer;i++){
-   const a=(i/outer)*TAU+(Math.random()-.5)*.03,sp=(2.85+Math.random()*.32)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.026,life:1,decay:.0082+Math.random()*.004,r:1.45+Math.random()*.85,palIdx,ci:0,color:pal[0],twinkle:i%4===0,glow:.95});
+   const a=(i/outer)*TAU+(Math.random()-.5)*.03,sp=(2.65+Math.random()*.28)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.026,life:1,decay:.009+Math.random()*.004,r:1.0+Math.random()*.25,palIdx,ci:0,color:pal[0],twinkle:i%4===0,hist:[[x,y]],maxHist:7});
   }
   for(let i=0;i<inner;i++){
-   const a=(i/inner)*TAU+(Math.random()-.5)*.06,sp=(1.55+Math.random()*.28)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.024,life:1,decay:.0095+Math.random()*.004,r:1.25+Math.random()*.8,palIdx,ci:1,color:pal[1],twinkle:true,glow:.9});
+   const a=(i/inner)*TAU+(Math.random()-.5)*.05,sp=(1.42+Math.random()*.24)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.024,life:1,decay:.01+Math.random()*.004,r:.9+Math.random()*.22,palIdx,ci:1,color:pal[1],twinkle:true,hist:[[x,y]],maxHist:6});
   }
  }else if(style==='crackle'){
   for(let i=0;i<avail;i++){
-   const a=(i/avail)*TAU+(Math.random()-.5)*.09,sp=(1.5+Math.random()*2.55)*power;
-   const willPop=i%7===0&&sp>2.0*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.028,life:1,decay:willPop?.021:.0085+Math.random()*.0045,r:willPop?2.0:1.35+Math.random()*.9,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:true,glow:willPop?1.3:.95,pop:willPop});
+   const a=(i/avail)*TAU+(Math.random()-.5)*.09,sp=(1.35+Math.random()*2.35)*power;
+   const willPop=i%6===0&&sp>1.8*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.026,life:1,decay:willPop?.021:.009+Math.random()*.0045,r:willPop?1.25:.92+Math.random()*.28,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:true,pop:willPop,hist:[[x,y]],maxHist:7});
   }
  }else if(style==='willow'){
   for(let i=0;i<avail;i++){
-   const a=Math.random()*TAU,sp=(.8+Math.random()*2.6)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.35,drag:.96,grav:.044,life:1,decay:.0052+Math.random()*.0036,r:1.3+Math.random()*.85,palIdx,ci:i%3===0?0:1,color:pal[i%3===0?0:1],twinkle:true,glow:1.05});
+   const a=Math.random()*TAU,sp=(.7+Math.random()*2.35)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.3,drag:.96,grav:.04,life:1,decay:.0055+Math.random()*.0032,r:.9+Math.random()*.26,palIdx,ci:i%3===0?0:1,color:pal[i%3===0?0:1],twinkle:true,hist:[[x,y]],maxHist:11});
   }
  }else{
   for(let i=0;i<avail;i++){
-   const a=(i/avail)*TAU+(Math.random()-.5)*.1,sp=(1.35+Math.random()*2.65)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.028,life:1,decay:.008+Math.random()*.0045,r:1.4+Math.random()*.95,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:Math.random()<.4,glow:1.0});
+   const a=(i/avail)*TAU+(Math.random()-.5)*.1,sp=(1.2+Math.random()*2.45)*power;
+   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.026,life:1,decay:.0088+Math.random()*.0045,r:.95+Math.random()*.28,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:Math.random()<.4,hist:[[x,y]],maxHist:7});
   }
  }
- // Soft burst flash ripple on trail canvas
- nyRipples.push({x,y,r:6,max:56*power,alpha:.52,color:pal[1]});
+ nyRipples.push({x,y,r:4,max:42*power,alpha:.32,color:pal[1]});
 }
 function nySpawnSecondaryPop(x,y,palIdx){
  const pal=nyPalettes[palIdx];
- const n=9;
+ const n=8;
  for(let i=0;i<n;i++){
-  const a=(i/n)*TAU+Math.random()*.25,sp=.9+Math.random()*1.15;
-  nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.95,grav:.034,life:.92,decay:.016+Math.random()*.008,r:1.15+Math.random()*.6,palIdx,ci:0,color:pal[0],twinkle:true,glow:.88});
+  const a=(i/n)*TAU+Math.random()*.25,sp=.8+Math.random()*.95;
+  nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.95,grav:.03,life:.92,decay:.019+Math.random()*.008,r:.82+Math.random()*.22,palIdx,ci:0,color:pal[0],twinkle:true,hist:[[x,y]],maxHist:5});
  }
 }
 function nySpawnMeteor(){
@@ -766,7 +770,7 @@ function launchFirework(tx,ty,style,paletteIdx,fast){
  const sx=clamp(tx+(Math.random()-.5)*nyW*.16,nyW*.08,nyW*.92);
  const sy=nyH+12;
  const dur=fast?.30+Math.random()*.1:.56+Math.random()*.18;
- nyRockets.push({sx,sy,tx,ty,cx:mix(sx,tx,.5)+(Math.random()-.5)*36,cy:mix(sy,ty,.36),t:0,dur,style:chosenStyle,paletteIdx:palIdx,color:nyPalettes[palIdx][0]});
+ nyRockets.push({sx,sy,tx,ty,cx:mix(sx,tx,.5)+(Math.random()-.5)*36,cy:mix(sy,ty,.36),t:0,dur,style:chosenStyle,paletteIdx:palIdx,color:nyPalettes[palIdx][0],hist:[[sx,sy]]});
 }
 function nySalvo(count=3,special=false){
  for(let i=0;i<count;i++){
@@ -796,7 +800,7 @@ function nyStep(now){
   nySpawnMeteor();
   nyNextMeteor=now+4200+Math.random()*3600;
  }
- // 1. Draw sky, horizon glow, stars & meteors cleanly on main canvas
+ // 1. Sky, warm horizon dawn glow, twinkling stars & shooting stars
  ng.globalCompositeOperation='source-over';
  ng.globalAlpha=1;
  ng.fillStyle=nyBg;ng.fillRect(0,0,nyW,nyH);
@@ -813,70 +817,121 @@ function nyStep(now){
   if(m.life<=0){nyMeteors.splice(i,1);continue}
   const norm=Math.hypot(m.vx,m.vy)||1,tx=m.x-m.vx/norm*m.len,ty=m.y-m.vy/norm*m.len;
   const gr=ng.createLinearGradient(m.x,m.y,tx,ty);
-  gr.addColorStop(0,`rgba(255,248,232,${m.life*.9})`);
+  gr.addColorStop(0,`rgba(255,248,232,${m.life*.88})`);
   gr.addColorStop(1,'rgba(255,230,210,0)');
-  ng.globalAlpha=1;ng.strokeStyle=gr;ng.lineWidth=1.7;
+  ng.globalAlpha=1;ng.strokeStyle=gr;ng.lineWidth=1.5;
   ng.beginPath();ng.moveTo(m.x,m.y);ng.lineTo(tx,ty);ng.stroke();
  }
- // 2. Fade offscreen firework trail canvas gently for silky long trails
- const fadeAlpha=clamp(1-Math.pow(.86,k),.06,.36);
- tg.globalCompositeOperation='destination-out';
- tg.fillStyle=`rgba(0,0,0,${fadeAlpha})`;
- tg.fillRect(0,0,nyW,nyH);
- tg.globalCompositeOperation='lighter';
- tg.lineCap='round';
+ // 2. Update physics & draw razor-thin tapered silk trails in source-over (never blows out to white!)
  for(let i=nyRockets.length-1;i>=0;i--){
   const r=nyRockets[i];
-  const u0=r.t;
   r.t+=dt/(r.dur*1000);
   if(r.t>=1){
    nySpawnBurst(r.tx,r.ty,r.style,r.paletteIdx);
    nyRockets.splice(i,1);
    continue;
   }
-  const u1=r.t;
-  const px=mix(mix(r.sx,r.cx,u0),mix(r.cx,r.tx,u0),u0),py=mix(mix(r.sy,r.cy,u0),mix(r.cy,r.ty,u0),u0);
-  const x=mix(mix(r.sx,r.cx,u1),mix(r.cx,r.tx,u1),u1),y=mix(mix(r.sy,r.cy,u1),mix(r.cy,r.ty,u1),u1);
-  tg.globalAlpha=.92;tg.strokeStyle=r.color;tg.lineWidth=2.1;
-  tg.beginPath();tg.moveTo(px,py);tg.lineTo(x,y);tg.stroke();
-  const sp=nyGlowSprites[r.paletteIdx][0];
-  tg.globalAlpha=.95;tg.drawImage(sp,x-9,y-9,18,18);
+  const u=r.t,x=mix(mix(r.sx,r.cx,u),mix(r.cx,r.tx,u),u),y=mix(mix(r.sy,r.cy,u),mix(r.cy,r.ty,u),u);
+  r.hist.push([x,y]);
+  if(r.hist.length>8)r.hist.shift();
+  const len=r.hist.length;
+  for(let j=1;j<len;j++){
+   const q=j/(len-1||1);
+   ng.globalAlpha=.18+q*.68;
+   ng.strokeStyle=r.color;
+   ng.lineWidth=.4+q*.9;
+   ng.beginPath();ng.moveTo(r.hist[j-1][0],r.hist[j-1][1]);ng.lineTo(r.hist[j][0],r.hist[j][1]);ng.stroke();
+  }
  }
+ const liveHeads=[];
  for(let i=nySparks.length-1;i>=0;i--){
   const s=nySparks[i];
-  const px=s.x,py=s.y;
+  if(s.mode==='text'){
+   s.age+=dt/1000;
+   if(s.age<.38){
+    const e=1-Math.exp(-dt*.013);
+    s.x=mix(s.x,s.destX,e);
+    s.y=mix(s.y,s.destY,e);
+   }else if(s.age<1.75){
+    s.x=s.destX+Math.sin(sec*2.4+s.ph)*.35;
+    s.y=s.destY+Math.cos(sec*2.0+s.ph)*.25;
+   }else{
+    s.vy+=.014*k;
+    s.x+=s.vx*k;
+    s.y+=s.vy*k;
+    s.life-=.022*k;
+   }
+   if(s.life<=0){nySparks.splice(i,1);continue}
+   s.hist.push([s.x,s.y]);
+   if(s.hist.length>s.maxHist)s.hist.shift();
+   const tw=s.age>=.38&&s.age<1.75?(.78+.22*Math.sin(sec*9+s.ph)):1;
+   const a=clamp(s.life*tw,0,1);
+   if(s.age<.38&&s.hist.length>1){
+    for(let j=1;j<s.hist.length;j++){
+     const q=j/(s.hist.length-1);
+     ng.globalAlpha=a*q*.45;ng.strokeStyle=s.color;ng.lineWidth=.4+q*.45;
+     ng.beginPath();ng.moveTo(s.hist[j-1][0],s.hist[j-1][1]);ng.lineTo(s.hist[j][0],s.hist[j][1]);ng.stroke();
+    }
+   }
+   liveHeads.push([s,a,true]);
+   continue;
+  }
   const d=Math.pow(s.drag,k);
   s.vx*=d;s.vy=s.vy*d+s.grav*k;
   s.x+=s.vx*k;s.y+=s.vy*k;
   s.life-=s.decay*k;
   if(s.life<=0){
-   if(s.pop&&nySparks.length<(nyMobile()?640:1120))nySpawnSecondaryPop(s.x,s.y,s.palIdx);
+   if(s.pop&&nySparks.length<(nyMobile()?690:1180))nySpawnSecondaryPop(s.x,s.y,s.palIdx);
    nySparks.splice(i,1);
    continue;
   }
-  const flick=s.twinkle&&Math.random()<.2?.42:1;
+  s.hist.push([s.x,s.y]);
+  if(s.hist.length>s.maxHist)s.hist.shift();
+  const flick=s.twinkle&&Math.random()<.18?.48:1;
   const a=clamp(s.life*flick,0,1);
-  tg.globalAlpha=a*.72;tg.strokeStyle=s.color;tg.lineWidth=s.r*1.05;
-  tg.beginPath();tg.moveTo(px,py);tg.lineTo(s.x,s.y);tg.stroke();
-  const sprite=nyGlowSprites[s.palIdx][s.ci];
-  const gs=(8+s.r*5.2)*(s.glow||1);
-  tg.globalAlpha=a*.78;tg.drawImage(sprite,s.x-gs/2,s.y-gs/2,gs,gs);
-  tg.globalAlpha=a;tg.fillStyle=s.life>.62?'#fffaf0':s.color;
-  tg.beginPath();tg.arc(s.x,s.y,s.r*.56,0,TAU);tg.fill();
+  const len=s.hist.length;
+  for(let j=1;j<len;j++){
+   const q=j/(len-1||1);
+   ng.globalAlpha=Math.pow(q,1.8)*a*.68;
+   ng.strokeStyle=s.color;
+   ng.lineWidth=.45+q*(s.r-.15);
+   ng.beginPath();ng.moveTo(s.hist[j-1][0],s.hist[j-1][1]);ng.lineTo(s.hist[j][0],s.hist[j][1]);ng.stroke();
+  }
+  liveHeads.push([s,a,false]);
  }
- // 3. Composite glowing trails + tap ripples onto main canvas
+ // 3. Subtle colored halos ONLY at spark heads (low alpha additive) + crisp pinpoint cores
  ng.globalCompositeOperation='lighter';
- ng.globalAlpha=1;
- ng.drawImage(nyTrailCanvas,0,0,nyW,nyH);
+ for(const r of nyRockets){
+  const tip=r.hist[r.hist.length-1];
+  const sp=nyGlowSprites[r.paletteIdx][0];
+  ng.globalAlpha=.42;ng.drawImage(sp,tip[0]-4,tip[1]-4,8,8);
+ }
+ for(const [s,a,isText] of liveHeads){
+  const sp=nyGlowSprites[s.palIdx][s.ci];
+  const gs=isText?8:Math.min(11,6+s.r*3.8);
+  ng.globalAlpha=a*(isText?.38:.36);
+  ng.drawImage(sp,s.x-gs/2,s.y-gs/2,gs,gs);
+ }
+ ng.globalCompositeOperation='source-over';
+ for(const r of nyRockets){
+  const tip=r.hist[r.hist.length-1];
+  ng.globalAlpha=.95;ng.fillStyle=r.color;
+  ng.beginPath();ng.arc(tip[0],tip[1],1.35,0,TAU);ng.fill();
+ }
+ for(const [s,a,isText] of liveHeads){
+  ng.globalAlpha=a;
+  ng.fillStyle=s.life>.82?'#fff6df':s.color;
+  ng.beginPath();ng.arc(s.x,s.y,isText?s.r:s.r,0,TAU);ng.fill();
+ }
  for(let i=nyRipples.length-1;i>=0;i--){
   const rp=nyRipples[i];
-  rp.r+=dt*.095;
+  rp.r+=dt*.09;
   rp.alpha-=dt*.00095;
   if(rp.alpha<=0||rp.r>=rp.max){nyRipples.splice(i,1);continue}
-  ng.globalAlpha=rp.alpha;ng.strokeStyle=rp.color;ng.lineWidth=1.4;
+  ng.globalAlpha=rp.alpha;ng.strokeStyle=rp.color;ng.lineWidth=1.1;
   ng.beginPath();ng.arc(rp.x,rp.y,rp.r,0,TAU);ng.stroke();
  }
- ng.globalAlpha=1;ng.globalCompositeOperation='source-over';
+ ng.globalAlpha=1;
 }
 function finishNyIntro(){
  clearTimeout(nyIntroTimer);nyIntroTimer=0;
@@ -991,17 +1046,16 @@ function openNewYear(){
  nyRenderGallery();
  nyOverlay.hidden=false;
  nyResize();
- tg.clearRect(0,0,nyW,nyH);
  if(!nyStars.length)nyInitSky();
  nyRockets.length=0;nySparks.length=0;nyRipples.length=0;nyMeteors.length=0;
  nyLast=0;nyNextLaunch=performance.now()+3600;nyNextMeteor=performance.now()+1800;
  nyOpeningTimers.forEach(clearTimeout);nyOpeningTimers=[];
  clearTimeout(nyIntroTimer);
  // Choreographed 3s intro fireworks
- nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.25,nyH*.34,'willow',0,true),40));
- nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.75,nyH*.31,'ring',1,true),420));
- nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.5,nyH*.26,'text2027',0,true),880));
- nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.36,nyH*.22,'crackle',2,true),1650));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.22,nyH*.36,'willow',0,true),40));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.78,nyH*.33,'ring',1,true),420));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.5,nyH*.22,'text2027',0,true),880));
+ nyOpeningTimers.push(setTimeout(()=>nyOpen&&launchFirework(nyW*.34,nyH*.22,'crackle',2,true),1650));
  nyIntroTimer=setTimeout(finishNyIntro,3200);
  nyFrame=requestAnimationFrame(nyStep);
 }
