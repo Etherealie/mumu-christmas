@@ -68,9 +68,9 @@
 #newYearOverlay{padding:0;background:#070917;backdrop-filter:none;display:block;overflow:hidden;isolation:isolate}
 #newYearOverlay[hidden]{display:none}
 #newYearOverlay:not([hidden]){animation:wishVeil .55s ease both}
-#nyCanvas{position:fixed;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
-.ny-shell{position:relative;z-index:2;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto;pointer-events:none;-webkit-overflow-scrolling:touch}
-.ny-topbar{width:min(100%,720px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:auto;margin-bottom:10px}
+#nyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.ny-shell{position:relative;z-index:2;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;pointer-events:auto;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;cursor:crosshair}
+.ny-topbar{width:min(100%,720px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:auto;margin-bottom:10px;flex-shrink:0;cursor:default}
 .ny-top-right{display:flex;align-items:center;gap:7px}
 .ny-pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,222,173,.34);background:rgba(20,16,36,.68);color:#ffebd0;font-size:12px;letter-spacing:.05em;backdrop-filter:blur(12px);transition:border-color .2s,background .2s,transform .18s}
 .ny-pill-btn:hover,.ny-pill-btn:focus-visible{border-color:rgba(255,224,173,.78);background:rgba(38,28,58,.82);outline:none}
@@ -78,8 +78,8 @@
 .ny-icon-btn{padding:8px;min-width:36px;height:36px}
 .ny-icon-btn svg{width:17px;height:17px}
 
-.ny-center{width:min(100%,460px);margin:auto 0;padding:6px 0 12px;transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
-#newYearOverlay.intro .ny-center,#newYearOverlay.sky-only .ny-center{opacity:0;transform:translateY(16px);pointer-events:none}
+.ny-center{width:min(100%,460px);margin:auto 0;padding:6px 0 12px;flex-shrink:0;transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+#newYearOverlay.intro .ny-center,#newYearOverlay.sky-only .ny-center{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}
 #newYearOverlay.intro .ny-topbar,#newYearOverlay.intro .ny-footer-hint{opacity:0;pointer-events:none}
 .ny-topbar,.ny-footer-hint{transition:opacity .5s ease}
 
@@ -101,7 +101,7 @@
 .ny-title{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.12;margin:0;color:#fff6e8;text-shadow:0 0 28px rgba(255,214,150,.32),0 3px 16px rgba(8,6,20,.8)}
 .ny-sub{font-size:12px;letter-spacing:.14em;color:#e6d8cc;margin-top:8px;opacity:.92}
 
-.ny-card{pointer-events:auto;background:linear-gradient(155deg,rgba(22,18,42,.44),rgba(12,11,26,.52));border:1px solid rgba(255,224,178,.28);border-radius:22px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:clamp(16px,3.8vw,24px);box-shadow:0 0 38px rgba(255,208,140,.08),0 18px 60px rgba(0,0,0,.38)}
+.ny-card{pointer-events:auto;touch-action:pan-y;cursor:default;background:linear-gradient(155deg,rgba(22,18,42,.44),rgba(12,11,26,.52));border:1px solid rgba(255,224,178,.28);border-radius:22px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:clamp(16px,3.8vw,24px);box-shadow:0 0 38px rgba(255,208,140,.08),0 18px 60px rgba(0,0,0,.38)}
 .ny-tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(10,8,22,.46);border:1px solid rgba(255,222,173,.2);margin-bottom:15px}
 .ny-tabs button{flex:1;border:0;border-radius:999px;background:transparent;color:#e5d8dc;padding:8px 10px;font-size:12px;letter-spacing:.08em;transition:background .2s,color .2s}
 .ny-tabs button[aria-selected=true]{background:linear-gradient(135deg,#ffe2b3,#f5be78);color:#1f142a;font-weight:600}
@@ -150,7 +150,7 @@
 .ny-draw-wrap{display:flex;justify-content:center;margin-top:13px}
 .ny-draw-btn{background:linear-gradient(135deg,#ffe2b3,#f3b972);color:#1f142a;border:0;border-radius:999px;padding:11px 26px;font-size:13px;font-weight:600;letter-spacing:.08em;box-shadow:0 6px 22px rgba(243,185,114,.28);transition:transform .18s,box-shadow .2s}
 .ny-draw-btn:hover,.ny-draw-btn:focus-visible{transform:translateY(-1px);box-shadow:0 8px 26px rgba(243,185,114,.42);outline:none}
-.ny-footer-hint{font-size:11px;letter-spacing:.12em;color:rgba(244,228,210,.78);text-shadow:0 1px 10px rgba(8,6,20,.9);margin-top:4px;text-align:center}
+.ny-footer-hint{font-size:11px;letter-spacing:.12em;color:rgba(244,228,210,.78);text-shadow:0 1px 10px rgba(8,6,20,.9);margin-top:4px;text-align:center;flex-shrink:0}
 
 @media(max-width:600px){.ny-entry-wrap{margin-bottom:7px}.ny-entry{padding:6px 13px;font-size:11px;letter-spacing:.1em}.ny-pill-btn{padding:7px 11px;font-size:11px}.ny-icon-btn{padding:7px;min-width:32px;height:32px}.ny-card{padding:14px 13px;border-radius:18px}.ny-tube-box{height:68px;margin-bottom:7px}}
 @media(max-height:500px){.ny-entry-wrap{margin-bottom:3px}.ny-entry{padding:4px 11px;font-size:10px}.ny-hero{margin-bottom:6px}.ny-title{font-size:24px}.ny-sub{display:none}.ny-card{padding:11px}.ny-tube-box{height:58px;margin-bottom:4px}}
@@ -921,6 +921,7 @@ function openNewYear(){
  nySwitchTab('letter');
  nyRenderGallery();
  nyOverlay.hidden=false;
+ nyOverlay.querySelector('.ny-shell').scrollTop=0;
  nyResize();
  if(!nyStars.length)nyInitSky();
  nyRockets.length=0;nySparks.length=0;nyRipples.length=0;nyMeteors.length=0;
@@ -972,13 +973,21 @@ $('nySkyToggle').onclick=()=>{
  $('nySkyToggle').textContent=on?'展开信件':'收起信件';
 };
 $('nyMusicBtn').onclick=()=>$('musicBtn').click();
+let nyTap=null;
 nyOverlay.addEventListener('pointerdown',e=>{
- if(!nyOpen)return;
- if(e.target.closest('.ny-topbar,.ny-card,#nySkipIntro,button'))return;
- const x=e.clientX,y=e.clientY;
- nyRipples.push({x,y,r:4,max:42,alpha:.78,color:'#ffe0a8'});
- launchFirework(x,y,undefined,undefined,true);
+ if(!nyOpen||e.target.closest('.ny-topbar,.ny-card,#nySkipIntro,button')){nyTap=null;return}
+ nyTap={id:e.pointerId,x:e.clientX,y:e.clientY};
 });
+nyOverlay.addEventListener('pointerup',e=>{
+ if(!nyOpen||!nyTap||nyTap.id!==e.pointerId){nyTap=null;return}
+ const dx=e.clientX-nyTap.x,dy=e.clientY-nyTap.y;nyTap=null;
+ if(Math.hypot(dx,dy)<12){
+  const x=e.clientX,y=e.clientY;
+  nyRipples.push({x,y,r:4,max:42,alpha:.78,color:'#ffe0a8'});
+  launchFirework(x,y,undefined,undefined,true);
+ }
+});
+nyOverlay.addEventListener('pointercancel',()=>{nyTap=null});
 window.addEventListener('resize',()=>{if(nyOpen)nyResize()});
 function checkNyHash(){if(/^#(newyear|2027)$/i.test(location.hash))openNewYear()}
 window.addEventListener('hashchange',checkNyHash);
