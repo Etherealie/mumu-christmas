@@ -109,6 +109,8 @@
 
 .ny-lyric{padding:11px 14px;border-radius:14px;background:rgba(255,218,166,.08);border-left:2px solid rgba(255,214,150,.72);margin-bottom:14px;text-align:left;line-height:1.8;color:#ffe6bf;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(13px,3.2vw,15px);text-shadow:0 1px 12px rgba(8,6,20,.88)}
 .ny-lyric small{display:block;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#e4d4c9;opacity:.9;margin-top:4px;letter-spacing:.04em}
+.ny-lyric-zh{display:block;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:#f3dfd1;opacity:.92;margin-top:5px;line-height:1.65}
+.ny-lyric-mid{margin:12px 0 8px}
 .ny-letter-body p{font-size:clamp(13px,3.2vw,14.5px);line-height:1.85;margin:10px 0;color:#fbf4f2;text-shadow:0 1px 12px rgba(8,6,20,.9)}
 .ny-letter-body .ny-closing{color:#ffe4b8;font-weight:600;margin-top:13px}
 .ny-letter-body .ny-sign{text-align:right;color:#ffd89e;font-size:13px;letter-spacing:.08em;margin-top:8px}
@@ -157,7 +159,7 @@
 <body><canvas id="scene" aria-label="可交互的发光粒子圣诞树" tabindex="0"></canvas>
 <header><div class="eyebrow">A little winter magic · For 木木</div><h1 id="headline">Merry Christmas</h1><div class="subtitle" id="subtitle" tabindex="0">愿所有美好，如期而至</div></header>
 <div class="tools"><button id="musicBtn" aria-label="播放或暂停音乐" title="音乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.7-2 3-4 3s-3-1-3-2.5S4 16 6 16s3 .7 3 2Zm12-2c0 1.7-2 3-4 3s-3-1-3-2.5 2-2.5 4-2.5 3 .7 3 2Z"/></svg></button><button id="motionBtn" aria-label="开启或关闭陀螺仪" title="陀螺仪" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(20 12 12)"/><path d="M3 7a10 10 0 0 0 0 10M21 7a10 10 0 0 1 0 10"/></svg></button><button id="settingsBtn" aria-label="打开定制设置" title="定制设置" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#171528"/><circle cx="15" cy="12" r="2" fill="#171528"/><circle cx="10" cy="18" r="2" fill="#171528"/></svg></button></div>
-<div class="bottom"><div class="ny-entry-wrap"><button id="newYearEntry" class="ny-entry" type="button" aria-haspopup="dialog"><span class="ny-spark" aria-hidden="true">✦</span><span>2027 · 元旦快乐</span><span class="ny-arrow" aria-hidden="true">›</span></button></div><div class="note" id="note">木木，圣诞节快乐</div><nav class="modes" aria-label="粒子形态"><button data-mode="tree" aria-pressed="true">圣诞树</button><button data-mode="heart" aria-pressed="false">爱心</button><button data-mode="holiday" aria-pressed="false">节日祝福</button><button data-mode="exam" aria-pressed="false">高考顺利</button></nav><div class="hint">拖动旋转 · 双指缩放 / 滚轮 · 点击照片</div><div class="signature">Made with care by 可可 · 2026 → 2027</div></div>
+<div class="bottom"><div class="ny-entry-wrap"><button id="newYearEntry" class="ny-entry" type="button" aria-haspopup="dialog"><span class="ny-spark" aria-hidden="true">✦</span><span>2027·放晴</span><span class="ny-arrow" aria-hidden="true">›</span></button></div><div class="note" id="note">木木，圣诞节快乐</div><nav class="modes" aria-label="粒子形态"><button data-mode="tree" aria-pressed="true">圣诞树</button><button data-mode="heart" aria-pressed="false">爱心</button><button data-mode="holiday" aria-pressed="false">节日祝福</button><button data-mode="exam" aria-pressed="false">高考顺利</button></nav><div class="hint">拖动旋转 · 双指缩放 / 滚轮 · 点击照片</div><div class="signature">Made with care by 可可 · 2026 → 2027</div></div>
 <aside class="side" id="settings" aria-label="定制设置" inert><div class="panel-top"><h2>定制你的星光</h2><button id="closeSettings" aria-label="关闭设置">关闭</button></div>
 <div class="section"><h3>01 / 配色与画质</h3><div class="field"><label for="theme">预设主题</label><select id="theme"><option value="lavender">银白淡紫</option><option value="gold">香槟金</option><option value="ice">冰蓝银白</option><option value="rose">玫瑰粉</option><option value="classic">经典红绿</option><option value="custom">自定义</option></select></div><div class="field"><label for="mainColor">主光色</label><input id="mainColor" type="color"></div><div class="field"><label for="accentColor">辅助光色</label><input id="accentColor" type="color"></div><div class="field"><label for="bgColor">背景色</label><input id="bgColor" type="color"></div><div class="field"><label for="quality">画质</label><select id="quality"><option value="auto">自动（推荐）</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">精细</option></select></div><div class="field"><label for="count">粒子上限</label><input id="count" type="range" min="800" max="10000" step="200"><output id="countOut"></output></div><div class="field"><label for="glow">辉光</label><input id="glow" type="range" min="0" max="2" step="0.05"><output id="glowOut"></output></div><div class="field"><label for="speed">自动旋转</label><input id="speed" type="range" min="0" max="2" step="0.05"><output id="speedOut"></output></div><div class="small" id="perf">自动检测设备性能</div><div class="wrap"><button id="replay">重播生长动画</button><button id="resetView">重置视角</button></div></div>
 <div class="section"><h3>02 / 专属祝福</h3><div class="field"><label for="titleText">主标题</label><input id="titleText" type="text" maxlength="80"></div><div class="field"><label for="subText">副标题</label><input id="subText" type="text" maxlength="80"></div><label class="small" for="holidayText">节日粒子文字（换行分行显示）</label><textarea id="holidayText" maxlength="120"></textarea><label class="small" for="examText">高考粒子文字</label><textarea id="examText" maxlength="120"></textarea></div>
@@ -194,15 +196,15 @@
 <button id="closeNewYear" class="ny-pill-btn" type="button">← 回到冬夜</button>
 <div class="ny-top-right">
 <button id="nyBurstBtn" class="ny-pill-btn" type="button">放一束烟花 ✦</button>
-<button id="nySkyToggle" class="ny-pill-btn" type="button" aria-pressed="false">纯净看烟花</button>
+<button id="nySkyToggle" class="ny-pill-btn" type="button" aria-pressed="false">收起信件</button>
 <button id="nyMusicBtn" class="ny-pill-btn ny-icon-btn" type="button" aria-label="播放或暂停音乐" title="音乐" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.7-2 3-4 3s-3-1-3-2.5S4 16 6 16s3 .7 3 2Zm12-2c0 1.7-2 3-4 3s-3-1-3-2.5 2-2.5 4-2.5 3 .7 3 2Z"/></svg></button>
 </div>
 </div>
 <div class="ny-center" role="dialog" aria-modal="true" aria-labelledby="nyTitle">
 <div class="ny-hero">
-<div class="ny-kicker">HAPPY NEW YEAR · 2027</div>
+<div class="ny-kicker">A little new year magic · For 木木</div>
 <h2 id="nyTitle" class="ny-title" tabindex="-1">木木，元旦快乐</h2>
-<div class="ny-sub">2026 → 2027 · 愿新岁晴朗，万事胜意</div>
+<div class="ny-sub">愿新岁晴朗，如期而至</div>
 </div>
 <div class="ny-card">
 <div class="ny-tabs" role="tablist" aria-label="元旦内容">
@@ -210,13 +212,14 @@
 <button id="nyTabFortune" type="button" role="tab" aria-selected="false" aria-controls="nyPanelFortune">2027 好运签</button>
 </div>
 <div id="nyPanelLetter" class="ny-letter-body" role="tabpanel" aria-labelledby="nyTabLetter">
-<div class="ny-lyric"><span lang="ja">晴れに晴れ、花よ咲け<br>あの雲も越えてゆけ 遠くまだ遠くまで</span><small>—— ヨルシカ《晴る》</small></div>
-<p>跨过零点，2026 就轻轻翻页了。圣诞的星光还亮着，新年的第一束烟火，先替我落在你窗外。</p>
-<p>新的一年，愿所有阴天与疲惫，都在云层之上慢慢放晴。那些挑灯伏案的夜晚不会白费，你一定能越过眼前这片云，稳稳去往心里最向往的远方。</p>
-<p>2027 年，愿你三餐温热、平安顺遂，也愿下一次花开时，我们离得更近一点。</p>
-<p class="ny-closing">木木，2027 元旦快乐，新岁晴朗，高考顺利。</p>
-<p class="ny-sign">—— 可可 · 2027.01.01</p>
-<div class="ny-cta-wrap"><button id="nyGoFortune" class="ny-cta" type="button">去抽一支 2027 好运签 ✦</button></div>
+<div class="ny-lyric"><span lang="ja">晴れに晴れ、花よ咲け<br>あの雲も越えてゆけ 遠くまだ遠くまで</span><span class="ny-lyric-zh">雨过天晴，花苞绽放<br>穿过云层，奔赴远处</span><small>—— ヨルシカ《晴る》</small></div>
+<p>2026我们认识的比较晚，但是你也努力的走来了哈哈<br>我想说的比较多，但是今年凌晨也不能陪你跨年，那就把想说的话<br>藏进烟花</p>
+<div class="ny-lyric ny-lyric-mid"><span lang="ja">貴方はゆっくりと走っていく<br>長い迷路の先も恐れないままで</span><span class="ny-lyric-zh">你正缓缓向前奔跑着，面对漫长迷宫的尽头也毫不畏惧</span><small>—— ヨルシカ《アルジャーノン》</small></div>
+<p>接下来的几个月哪怕偶尔迷茫，也不用着急，按自己的节奏慢慢跑，就一定能走到想去的地方。</p>
+<p>新的一年，也请继续各自努力吧。希望再过几个季节，不用再隔着屏幕看同一场烟花。</p>
+<p class="ny-closing">多的不说了，木木，祝你新的一年一切一切都顺利哈哈</p>
+<p class="ny-sign">—— 可可</p>
+<div class="ny-cta-wrap"><button id="nyGoFortune" class="ny-cta" type="button">去旁边抽抽好运签吧⭐</button></div>
 </div>
 <div id="nyPanelFortune" role="tabpanel" aria-labelledby="nyTabFortune" hidden>
 <div class="ny-tube-box" id="nyTubeBox">
@@ -241,9 +244,9 @@
 </div>
 </div>
 <div class="ny-omikuji" id="nySlip" aria-live="polite">
-<span class="ny-grade" id="nyGrade">2027 · 新春签筒</span>
-<div class="ny-fortune-quote" id="nyQuote">「愿新岁第一束光，先照亮你」</div>
-<div class="ny-fortune-body" id="nyBody">轻点上方签筒或下方按钮摇一支新年签，共 7 支专属签文；点击下方签牌可随时回看已收集的签文。</div>
+<span class="ny-grade" id="nyGrade">2027 · 元旦签筒</span>
+<div class="ny-fortune-quote" id="nyQuote">“来摇一支 2027 的好运吧”</div>
+<div class="ny-fortune-body" id="nyBody">七个签，但是有隐藏款哦</div>
 </div>
 <div class="ny-progress" id="nyProgress">已收集 0 / 7 支新年签</div>
 <div class="ny-gallery" id="nyGallery" aria-label="已收集签文图鉴"></div>
@@ -251,7 +254,7 @@
 </div>
 </div>
 </div>
-<div class="ny-footer-hint">轻点夜空任意位置，放一朵新年烟花</div>
+<div class="ny-footer-hint">轻点夜空，放一朵烟花</div>
 </div>
 </div>
 <script id="embedded-config" type="application/json">null</script>
@@ -597,15 +600,15 @@ const nyPalettes=[
 ];
 const nyNormalCount=7;
 const nyFortunes=[
- {tag:'晴空',grade:'大吉 · 晴空签',quote:'「晴れに晴れ、花よ咲け」',body:'新年伊始，乌云散尽。愿你这一年所遇皆晴朗，眼底常有星光。'},
- {tag:'折桂',grade:'上上签 · 折桂签',quote:'「笔锋所至，皆是心之所向」',body:'那些伏案的夜都会化作盛夏的回响，2027 高考顺利，稳稳去往你最向往的地方。'},
- {tag:'逢春',grade:'大吉 · 逢春签',quote:'「山高路远，终有相逢」',body:'2027 的花期已经很近了，愿地图上遥远的两点，今年能早早并肩看同一场花开。'},
- {tag:'温热',grade:'上吉 · 温热签',quote:'「天冷加衣，岁岁平安」',body:'不必总是紧绷着赶路，愿你三餐准时、好眠无梦、平安喜乐，累了就抬头看看这片烟花。'},
- {tag:'乘风',grade:'大吉 · 乘风签',quote:'「あの雲も越えてゆけ」',body:'越过眼前这片云，前面就是万里晴空。愿你勇敢无畏，风会把你送到更远、更好的地方。'},
- {tag:'顺遂',grade:'上上签 · 顺遂签',quote:'「凡是过往，皆为序章」',body:'2026 的疲惫就留在昨天，2027 的每一天都轻装上阵，所求皆如愿，所行化坦途。'},
- {tag:'星光',grade:'大吉 · 星光签',quote:'「微光相伴，从不孤单」',body:'哪怕偶尔觉得路还长，也记得始终有人在远方为你加油、替你许愿。'},
- {tag:'金榜',grade:'✦ 隐藏签 · 金榜题名',quote:'「所有星光赶路的人，终会在盛夏与理想撞个满怀」',body:'那些吹过冬夜的冷风和写满笔记的深夜，都会在六月替你开出最盛大的花。2027，愿木木落笔生辉，如愿去往自己最向往的地方。',special:true},
- {tag:'赴约',grade:'✦ 隐藏签 · 花期赴约',quote:'「等风吹过云端，我们就去同一棵树下见面吧」',body:'从圣诞的雪夜到元旦的烟火，离下一次花开又近了一程。2027 年，愿地图上遥远的两点，真的变成并肩同行的一段路。',special:true}
+ {tag:'晴空',grade:'大吉 · 晴空签',quote:'“晴れに晴れ、花よ咲け”',body:'雨过天晴，花苞绽放。'},
+ {tag:'扶摇',grade:'上上签 · 扶摇签',quote:'“大鹏一日同风起，扶摇直上九万里”',body:'愿木木六月乘风而起，落笔生辉。'},
+ {tag:'共月',grade:'大吉 · 共月签',quote:'“海上生明月，天涯共此时”',body:'抬起头，我们看的是同一片夜空。'},
+ {tag:'常安',grade:'上吉 · 常安签',quote:'“如月之恒，如日之升”',body:'愿你平安顺遂，日子一天比一天亮堂。'},
+ {tag:'晴鹤',grade:'大吉 · 晴鹤签',quote:'“晴空一鹤排云上，便引诗情到碧霄”',body:'穿过这片云，前面就是万里晴空。'},
+ {tag:'柳明',grade:'上上签 · 柳明签',quote:'“山重水复疑无路，柳暗花明又一村”',body:'遇到难题别慌，转过弯就是好风景。'},
+ {tag:'求索',grade:'大吉 · 求索签',quote:'“路漫漫其修远兮，吾将上下而求索”',body:'你不是一个人在赶路，我们各自努力。'},
+ {tag:'晴明',grade:'✦ 隐藏签 · 雨后初晴',quote:'“降り止めば雨でさえ貴方を飾る晴る”',body:'雨停之时，连雨滴都成了点缀你的晴天。熬过的夜都会发光，2027 高考必胜！',special:true},
+ {tag:'为你晴',grade:'✦ 隐藏签 · 只愿你晴',quote:'“ただ君に晴れ”',body:'只愿为你放晴。抽到这支隐藏签就算拉钩啦，等忙完这一程，我们去见一面。',special:true}
 ];
 let nyGlowSprites=[],nyText2027Pts=[];
 let nyOpen=false,nyW=0,nyH=0,nyDpr=1,nyFrame=0,nyLast=0,nyNextLaunch=0,nyNextMeteor=0,nyBg=null,nyDawn=null;
@@ -1007,7 +1010,7 @@ function nyFinishReveal(){
  nyShowFortune(idx,true);
  btn.textContent='再摇一支 ✦';
  if(f.special){
-  toast(isNew?'✦ 惊喜掉落：解锁隐藏签！':'✦ 再次抽中隐藏签！');
+  toast(isNew?'✦ 哇，抽到隐藏签啦！':'✦ 又抽到隐藏签啦！');
   launchFirework(nyW*(nyW>=760?.18:.24),nyH*.24,'willow',0,true);
   launchFirework(nyW*(nyW>=760?.82:.76),nyH*.22,idx===7?'text2027':'heart',1,true);
  }else{
@@ -1041,7 +1044,7 @@ function openNewYear(){
  nyOverlay.classList.remove('sky-only');
  nyOverlay.classList.add('intro');
  $('nySkyToggle').setAttribute('aria-pressed','false');
- $('nySkyToggle').textContent='纯净看烟花';
+ $('nySkyToggle').textContent='收起信件';
  nySwitchTab('letter');
  nyRenderGallery();
  nyOverlay.hidden=false;
@@ -1093,7 +1096,7 @@ $('nyBurstBtn').onclick=()=>nySalvo(3,false);
 $('nySkyToggle').onclick=()=>{
  const on=nyOverlay.classList.toggle('sky-only');
  $('nySkyToggle').setAttribute('aria-pressed',String(on));
- $('nySkyToggle').textContent=on?'显示卡片':'纯净看烟花';
+ $('nySkyToggle').textContent=on?'展开信件':'收起信件';
 };
 $('nyMusicBtn').onclick=()=>$('musicBtn').click();
 nyOverlay.addEventListener('pointerdown',e=>{
