@@ -101,7 +101,7 @@
 .ny-title{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:400;font-size:clamp(28px,6vw,44px);line-height:1.12;margin:0;color:#fff6e8;text-shadow:0 0 28px rgba(255,214,150,.32),0 3px 16px rgba(8,6,20,.8)}
 .ny-sub{font-size:12px;letter-spacing:.14em;color:#e6d8cc;margin-top:8px;opacity:.92}
 
-.ny-card{pointer-events:auto;background:linear-gradient(155deg,rgba(22,18,42,.44),rgba(12,11,26,.52));border:1px solid rgba(255,224,178,.28);border-radius:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:clamp(16px,3.8vw,24px);box-shadow:0 0 38px rgba(255,208,140,.08),0 18px 60px rgba(0,0,0,.38)}
+.ny-card{pointer-events:auto;background:linear-gradient(155deg,rgba(22,18,42,.44),rgba(12,11,26,.52));border:1px solid rgba(255,224,178,.28);border-radius:22px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:clamp(16px,3.8vw,24px);box-shadow:0 0 38px rgba(255,208,140,.08),0 18px 60px rgba(0,0,0,.38)}
 .ny-tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(10,8,22,.46);border:1px solid rgba(255,222,173,.2);margin-bottom:15px}
 .ny-tabs button{flex:1;border:0;border-radius:999px;background:transparent;color:#e5d8dc;padding:8px 10px;font-size:12px;letter-spacing:.08em;transition:background .2s,color .2s}
 .ny-tabs button[aria-selected=true]{background:linear-gradient(135deg,#ffe2b3,#f5be78);color:#1f142a;font-weight:600}
@@ -154,6 +154,7 @@
 
 @media(max-width:600px){.ny-entry-wrap{margin-bottom:7px}.ny-entry{padding:6px 13px;font-size:11px;letter-spacing:.1em}.ny-pill-btn{padding:7px 11px;font-size:11px}.ny-icon-btn{padding:7px;min-width:32px;height:32px}.ny-card{padding:14px 13px;border-radius:18px}.ny-tube-box{height:68px;margin-bottom:7px}}
 @media(max-height:500px){.ny-entry-wrap{margin-bottom:3px}.ny-entry{padding:4px 11px;font-size:10px}.ny-hero{margin-bottom:6px}.ny-title{font-size:24px}.ny-sub{display:none}.ny-card{padding:11px}.ny-tube-box{height:58px;margin-bottom:4px}}
+@media(pointer:coarse){.ny-entry,.ny-pill-btn,.ny-skip-intro,.ny-card{backdrop-filter:none;-webkit-backdrop-filter:none}.ny-card{background:linear-gradient(155deg,rgba(22,18,42,.56),rgba(12,11,26,.64))}}
 @media(prefers-reduced-motion:reduce){.ny-entry,.ny-spark{animation:none!important}}
 </style></head>
 <body><canvas id="scene" aria-label="可交互的发光粒子圣诞树" tabindex="0"></canvas>
@@ -589,14 +590,15 @@ $('musicBtn').onclick=()=>playing?stopMusic():playMusic();$('addMusic').onclick=
 const fields=['theme','mainColor','accentColor','bgColor','quality','count','glow','speed','titleText','subText','holidayText','examText','photoMode','track','volume'];function sync(){for(const k of fields)$(k).value=cfg[k];for(const k of ['count','glow','speed','volume'])$(k+'Out').textContent=k==='volume'?Math.round(cfg[k]*100)+'%':String(cfg[k]);updateText();updateMusic()}
 let textTimer;for(const k of fields){$(k).addEventListener(['theme','quality','photoMode','track'].includes(k)?'change':'input',()=>{const val=$(k).value;if(k==='track'){const was=playing;stopMusic();if(val==='upload'&&!cfg.audioData){toast('请先上传音乐');sync();if(was)playMusic();return}cfg.track=val;sync();if(was)playMusic();return}cfg[k]=['count','glow','speed','volume'].includes(k)?Number(val):val;if(k==='theme'&&presets[val]){[cfg.mainColor,cfg.accentColor,cfg.bgColor]=presets[val];sprites();resize()}if(['mainColor','accentColor','bgColor'].includes(k)){cfg.theme='custom';sprites();resize()}if(k==='quality'){if(val==='auto'){autoLevel=matchMedia('(pointer:coarse)').matches?'medium':'high';qualitySince=performance.now()}resize()}if(['holidayText','examText'].includes(k)){clearTimeout(textTimer);textTimer=setTimeout(rebuildText,200)}sync()})}
 $('save').onclick=()=>{try{localStorage.setItem(storageKey,JSON.stringify(cfg));toast('已保存到此浏览器')}catch{toast('本地存储空间不足，请导出专属 HTML')}};$('exportJSON').onclick=()=>download('mumu-config.json',JSON.stringify(cfg,null,2),'application/json');$('exportHTML').onclick=()=>{const json=JSON.stringify(cfg).replace(/</g,'\\u003c');const html=originalHTML.replace(/(<script id="embedded-config" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);download('mumu-winter.html',html,'text/html;charset=utf-8')};$('importJSON').onclick=()=>$('configInput').click();$('configInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||Array.isArray(data))throw Error();stopMusic();cfg=sanitize(data);applyConfig();toast('配置已导入')}catch{toast('配置文件无效')}};$('reset').onclick=()=>{if(!confirm('恢复初始配色、文字、照片和音乐？'))return;stopMusic();cfg=sanitize(defaults);try{localStorage.removeItem(storageKey)}catch{}applyConfig();replay();toast('已恢复初始设置')};function applyConfig(){sync();sprites();resize();rebuildText();refreshPhotos()}
-// 2027 New Year romantic fireworks, 3s intro, shooting stars & 2.7% gacha fortune draw.
+// 2027 New Year mobile-friendly fireworks, 3s intro, shooting stars & 2.7% gacha fortune draw.
 const nyOverlay=$('newYearOverlay'),nyCanvas=$('nyCanvas'),ng=nyCanvas.getContext('2d',{alpha:false});
+const nySkyCanvas=document.createElement('canvas'),skg=nySkyCanvas.getContext('2d',{alpha:false});
 const nyPalettes=[
- ['#ffd166','#ff9e3d','#ff6f3c'], // molten champagne-gold willow
- ['#ff85b3','#ff4f8b','#ffb8d9'], // sakura rose
- ['#b892ff','#8c63ff','#e2b8ff'], // starlight violet
- ['#66ccff','#3b9eff','#b5e8ff'], // Haru clear sky blue
- ['#ff9a76','#ff6b6b','#ffd099']  // warm peach coral
+ ['#ffd166','#ff9e3d','#ff6f3c'],
+ ['#ff85b3','#ff4f8b','#ffb8d9'],
+ ['#b892ff','#8c63ff','#e2b8ff'],
+ ['#66ccff','#3b9eff','#b5e8ff'],
+ ['#ff9a76','#ff6b6b','#ffd099']
 ];
 const nyNormalCount=7;
 const nyFortunes=[
@@ -607,25 +609,21 @@ const nyFortunes=[
  {tag:'晴鹤',grade:'大吉 · 晴鹤签',quote:'“晴空一鹤排云上，便引诗情到碧霄”',body:'穿过这片云，前面就是万里晴空。'},
  {tag:'柳明',grade:'上上签 · 柳明签',quote:'“山重水复疑无路，柳暗花明又一村”',body:'遇到难题别慌，转过弯就是好风景。'},
  {tag:'求索',grade:'大吉 · 求索签',quote:'“路漫漫其修远兮，吾将上下而求索”',body:'你不是一个人在赶路，我们各自努力。'},
- {tag:'晴明',grade:'✦ 隐藏签 · 雨后初晴',quote:'“降り止めば雨でさえ貴方を飾る晴る”',body:'雨停之时，连雨滴都成了点缀你的晴天。熬过的夜都会发光，2027 高考必胜！',special:true},
- {tag:'为你晴',grade:'✦ 隐藏签 · 只愿你晴',quote:'“ただ君に晴れ”',body:'只愿为你放晴。抽到这支隐藏签就算拉钩啦，等忙完这一程，我们去见一面。',special:true}
+ {tag:'云上光',grade:'✦ 隐藏签 · 云上见光',quote:'“降り止めば雨でさえ貴方を飾る晴る”',body:'雨停之时，连雨滴都成了点缀你的晴天。熬过的夜都会发光，2027 高考必胜！',special:true},
+ {tag:'赴春约',grade:'✦ 隐藏签 · 赴春之约',quote:'“ただ君に晴れ”',body:'只愿为你放晴。抽到这支隐藏签就算拉钩啦，等忙完这一程，我们去见一面。',special:true}
 ];
-let nyGlowSprites=[],nyText2027Pts=[];
-let nyOpen=false,nyW=0,nyH=0,nyDpr=1,nyFrame=0,nyLast=0,nyNextLaunch=0,nyNextMeteor=0,nyBg=null,nyDawn=null;
+let nyGlowSprites=[],nyText2027Pts=[],nyOpen=false,nyW=0,nyH=0,nyDpr=1,nyFrame=0,nyLast=0,nyNextLaunch=0,nyNextMeteor=0,nyEma=16.7,nyLow=false;
 let nyStars=[],nyMeteors=[],nyRockets=[],nySparks=[],nyRipples=[],nyCollected=new Set(),nyActiveIndex=-1;
 let nyDraws=0,nyDrawing=false,nyPendingIdx=-1,nyPhaseTimer=0,nyRevealTimer=0,nyOpeningTimers=[],nyIntroTimer=0;
 const nyMobile=()=>matchMedia('(pointer:coarse)').matches;
+const nyCap=()=>nyLow?260:nyMobile()?420:900;
 function nyMakeGlowSprites(){
- // Pure colored soft radial halos (24x24) with no white blowout center
  nyGlowSprites=nyPalettes.map(pal=>pal.map(hex=>{
   const c=document.createElement('canvas');c.width=c.height=24;
   const g=c.getContext('2d'),col=rgb(hex).join(',');
   const gr=g.createRadialGradient(12,12,0,12,12,12);
-  gr.addColorStop(0,`rgba(${col},.82)`);
-  gr.addColorStop(.32,`rgba(${col},.32)`);
-  gr.addColorStop(1,`rgba(${col},0)`);
-  g.fillStyle=gr;g.fillRect(0,0,24,24);
-  return c;
+  gr.addColorStop(0,`rgba(${col},.82)`);gr.addColorStop(.32,`rgba(${col},.32)`);gr.addColorStop(1,`rgba(${col},0)`);
+  g.fillStyle=gr;g.fillRect(0,0,24,24);return c;
  }));
 }
 function nyBuild2027Pts(){
@@ -633,306 +631,181 @@ function nyBuild2027Pts(){
  const g=c.getContext('2d');
  g.font='600 76px "PingFang SC","Microsoft YaHei",Arial,sans-serif';
  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
- g.fillText('2',64,62);
- g.fillText('0',134,62);
- g.fillText('2',204,62);
- g.fillText('7',274,62);
+ g.fillText('2',64,62);g.fillText('0',134,62);g.fillText('2',204,62);g.fillText('7',274,62);
  const d=g.getImageData(0,0,360,120).data,raw=[];
  for(let y=0;y<120;y+=4)for(let x=0;x<360;x+=4)if(d[(y*360+x)*4+3]>150)raw.push([(x-169)/140,(y-62)/140]);
- // Even stride sampling so all four digits remain balanced and sharp
- const maxPts=200;
- if(raw.length>maxPts){
-  const out=[],step=raw.length/maxPts;
-  for(let i=0;i<maxPts;i++)out.push(raw[Math.floor(i*step)]);
-  nyText2027Pts=out;
- }else{
-  nyText2027Pts=raw;
- }
+ const maxPts=nyMobile()?135:190;
+ if(raw.length>maxPts){const out=[],step=raw.length/maxPts;for(let i=0;i<maxPts;i++)out.push(raw[Math.floor(i*step)]);nyText2027Pts=out}
+ else nyText2027Pts=raw;
 }
 function nyResize(){
  nyW=innerWidth;nyH=innerHeight;
- nyDpr=Math.min(devicePixelRatio||1,nyMobile()?1.5:2);
- nyCanvas.width=Math.max(1,Math.round(nyW*nyDpr));
- nyCanvas.height=Math.max(1,Math.round(nyH*nyDpr));
- ng.setTransform(nyDpr,0,0,nyDpr,0,0);
- nyBg=ng.createLinearGradient(0,0,0,nyH);
- nyBg.addColorStop(0,'#060818');
- nyBg.addColorStop(.58,'#13112e');
- nyBg.addColorStop(1,'#24173c');
- nyDawn=ng.createRadialGradient(nyW*.5,nyH*1.03,0,nyW*.5,nyH*1.03,Math.max(nyW,nyH)*.66);
- nyDawn.addColorStop(0,'rgba(255,192,130,.22)');
- nyDawn.addColorStop(.38,'rgba(218,142,168,.1)');
- nyDawn.addColorStop(1,'rgba(20,16,38,0)');
+ nyDpr=Math.min(devicePixelRatio||1,nyMobile()?1.25:1.75);
+ const cw=Math.max(1,Math.round(nyW*nyDpr)),ch=Math.max(1,Math.round(nyH*nyDpr));
+ nyCanvas.width=nySkyCanvas.width=cw;nyCanvas.height=nySkyCanvas.height=ch;
+ ng.setTransform(nyDpr,0,0,nyDpr,0,0);skg.setTransform(nyDpr,0,0,nyDpr,0,0);
+ // Pre-render sky gradient + warm horizon dawn once per resize
+ const bg=skg.createLinearGradient(0,0,0,nyH);
+ bg.addColorStop(0,'#060818');bg.addColorStop(.58,'#13112e');bg.addColorStop(1,'#24173c');
+ skg.fillStyle=bg;skg.fillRect(0,0,nyW,nyH);
+ const dawn=skg.createRadialGradient(nyW*.5,nyH*1.03,0,nyW*.5,nyH*1.03,Math.max(nyW,nyH)*.66);
+ dawn.addColorStop(0,'rgba(255,192,130,.22)');dawn.addColorStop(.38,'rgba(218,142,168,.1)');dawn.addColorStop(1,'rgba(20,16,38,0)');
+ skg.fillStyle=dawn;skg.fillRect(0,0,nyW,nyH);
 }
 function nyInitSky(){
- nyStars=Array.from({length:130},()=>({x:Math.random(),y:Math.random()*.82,r:.5+Math.random()*1.35,ph:Math.random()*TAU,sp:.65+Math.random()*1.4}));
- nyMakeGlowSprites();
- nyBuild2027Pts();
+ nyStars=Array.from({length:nyMobile()?72:120},()=>({x:Math.random(),y:Math.random()*.82,r:.6+Math.random()*1.25,ph:Math.random()*TAU,sp:.65+Math.random()*1.4}));
+ nyMakeGlowSprites();nyBuild2027Pts();
 }
 function nySafeTarget(){
- if(nyOverlay.classList.contains('intro')||nyOverlay.classList.contains('sky-only')){
-  return {x:nyW*(.14+Math.random()*.72),y:nyH*(.14+Math.random()*.34)};
- }
- const card=nyOverlay.querySelector('.ny-card');
- const rect=card?card.getBoundingClientRect():null;
- const leftMargin=rect?rect.left:0;
- const rightMargin=rect?nyW-rect.right:0;
- if(nyW>=760&&leftMargin>=130&&rightMargin>=130){
-  if(Math.random()<.72){
-   const onLeft=Math.random()<.5;
-   const x=onLeft?clamp(leftMargin*(.25+Math.random()*.55),65,leftMargin-32):clamp(rect.right+rightMargin*(.2+Math.random()*.55),rect.right+32,nyW-65);
-   return {x,y:nyH*(.14+Math.random()*.42)};
-  }
+ if(nyOverlay.classList.contains('intro')||nyOverlay.classList.contains('sky-only'))return {x:nyW*(.14+Math.random()*.72),y:nyH*(.14+Math.random()*.34)};
+ const card=nyOverlay.querySelector('.ny-card'),rect=card?card.getBoundingClientRect():null;
+ const lm=rect?rect.left:0,rm=rect?nyW-rect.right:0;
+ if(nyW>=760&&lm>=130&&rm>=130){
+  if(Math.random()<.72){const L=Math.random()<.5;return {x:L?clamp(lm*(.25+Math.random()*.55),65,lm-32):clamp(rect.right+rm*(.2+Math.random()*.55),rect.right+32,nyW-65),y:nyH*(.14+Math.random()*.42)}}
   return {x:nyW*(.18+Math.random()*.64),y:nyH*(.08+Math.random()*.16)};
  }
- const zone=Math.random();
- if(zone<.35)return {x:nyW*(.12+Math.random()*.2),y:nyH*(.1+Math.random()*.18)};
- if(zone<.7)return {x:nyW*(.68+Math.random()*.2),y:nyH*(.1+Math.random()*.18)};
- return {x:nyW*(.2+Math.random()*.6),y:nyH*(.08+Math.random()*.18)};
+ const z=Math.random();
+ return z<.35?{x:nyW*(.12+Math.random()*.2),y:nyH*(.1+Math.random()*.18)}:z<.7?{x:nyW*(.68+Math.random()*.2),y:nyH*(.1+Math.random()*.18)}:{x:nyW*(.2+Math.random()*.6),y:nyH*(.08+Math.random()*.18)};
+}
+function nyPushSpark(x,y,vx,vy,drag,grav,decay,r,palIdx,ci,color,ml,pop,mode,destX,destY){
+ const hx=new Float32Array(ml),hy=new Float32Array(ml);hx[0]=x;hy[0]=y;
+ nySparks.push({x,y,vx,vy,drag,grav,life:1,decay,r,palIdx,ci,color,ml,hx,hy,hi:1%ml,hn:1,pop:!!pop,mode:mode||0,destX:destX||0,destY:destY||0,age:0,ph:Math.random()*TAU,a:1,tw:Math.random()<.35});
 }
 function nyPickStyle(){
  const r=Math.random();
- if(r<.30)return 'willow';
- if(r<.48)return 'chrysanthemum';
- if(r<.66)return 'ring';
- if(r<.84)return 'crackle';
- if(r<.92)return 'heart';
- return 'text2027';
+ return r<.3?'willow':r<.48?'chrysanthemum':r<.66?'ring':r<.84?'crackle':r<.92?'heart':'text2027';
 }
 function nySpawnBurst(x,y,style,paletteIdx){
  const palIdx=paletteIdx!=null?paletteIdx:(style==='willow'?0:Math.floor(Math.random()*nyPalettes.length));
- const pal=nyPalettes[palIdx];
- const unit=Math.min(nyW,nyH);
- const power=clamp(unit/780,.72,1.12);
- const cap=nyMobile()?700:1200;
- const want=style==='text2027'?nyText2027Pts.length:style==='willow'?72:style==='heart'?64:style==='crackle'?60:style==='ring'?72:76;
- const avail=Math.max(24,Math.min(want,cap-nySparks.length));
- const cIdx=k=>k%3;
+ const pal=nyPalettes[palIdx],unit=Math.min(nyW,nyH),power=clamp(unit/780,.72,1.12);
+ const density=nyLow?.6:nyMobile()?.72:1,cap=nyCap();
  if(style==='text2027'&&nyText2027Pts.length){
-  const halfW=clamp(unit*.20,82,145);
-  const n=Math.min(nyText2027Pts.length,Math.max(80,cap-nySparks.length));
-  for(let i=0;i<n;i++){
-   const [ox,oy]=nyText2027Pts[i];
-   nySparks.push({mode:'text',x,y,destX:x+ox*halfW,destY:y+oy*halfW,vx:0,vy:0,age:0,life:1,r:1.25+Math.random()*.3,palIdx,ci:i%3===0?0:1,color:i%3===0?'#ffe599':'#ffca6b',twinkle:true,ph:Math.random()*TAU,hist:[[x,y]],maxHist:3});
-  }
- }else if(style==='heart'){
-  for(let i=0;i<avail;i++){
-   const t=(i/avail)*TAU,vx=16*Math.sin(t)**3,vy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-   const sp=(.148+Math.random()*.018)*power;
-   nySparks.push({x,y,vx:vx*sp,vy:vy*sp,drag:.968,grav:.018,life:1,decay:.0085+Math.random()*.004,r:.95+Math.random()*.28,palIdx,ci:i%2?1:0,color:pal[i%2?1:0],twinkle:true,hist:[[x,y]],maxHist:5});
-  }
+  const halfW=clamp(unit*.2,82,145),n=Math.min(nyText2027Pts.length,Math.max(70,cap-nySparks.length));
+  for(let i=0;i<n;i++){const [ox,oy]=nyText2027Pts[i];nyPushSpark(x,y,0,0,.95,0,.022,1.3,palIdx,i%3===0?0:1,i%3===0?'#ffe599':'#ffca6b',3,0,1,x+ox*halfW,y+oy*halfW)}
+  nyRipples.push({x,y,r:4,max:38*power,alpha:.3,color:pal[1]});return;
+ }
+ const base=style==='willow'?68:style==='heart'?60:style==='crackle'?56:style==='ring'?68:72;
+ const avail=Math.max(20,Math.min(Math.round(base*density),cap-nySparks.length));
+ if(style==='heart'){
+  for(let i=0;i<avail;i++){const t=(i/avail)*TAU,sp=(.148+Math.random()*.018)*power;nyPushSpark(x,y,16*Math.sin(t)**3*sp,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sp,.968,.018,.0085+Math.random()*.004,.95,palIdx,i%2?1:0,pal[i%2?1:0],4)}
  }else if(style==='ring'){
-  const outer=Math.round(avail*.61),inner=avail-outer;
-  for(let i=0;i<outer;i++){
-   const a=(i/outer)*TAU+(Math.random()-.5)*.03,sp=(2.65+Math.random()*.28)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.026,life:1,decay:.009+Math.random()*.004,r:1.0+Math.random()*.25,palIdx,ci:0,color:pal[0],twinkle:i%4===0,hist:[[x,y]],maxHist:7});
-  }
-  for(let i=0;i<inner;i++){
-   const a=(i/inner)*TAU+(Math.random()-.5)*.05,sp=(1.42+Math.random()*.24)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.024,life:1,decay:.01+Math.random()*.004,r:.9+Math.random()*.22,palIdx,ci:1,color:pal[1],twinkle:true,hist:[[x,y]],maxHist:6});
-  }
+  const out=Math.round(avail*.61),inn=avail-out;
+  for(let i=0;i<out;i++){const a=(i/out)*TAU,sp=(2.65+Math.random()*.25)*power;nyPushSpark(x,y,Math.cos(a)*sp,Math.sin(a)*sp,.968,.026,.009+Math.random()*.004,1.0,palIdx,0,pal[0],5)}
+  for(let i=0;i<inn;i++){const a=(i/inn)*TAU,sp=(1.42+Math.random()*.22)*power;nyPushSpark(x,y,Math.cos(a)*sp,Math.sin(a)*sp,.966,.024,.01+Math.random()*.004,.9,palIdx,1,pal[1],5)}
  }else if(style==='crackle'){
-  for(let i=0;i<avail;i++){
-   const a=(i/avail)*TAU+(Math.random()-.5)*.09,sp=(1.35+Math.random()*2.35)*power;
-   const willPop=i%6===0&&sp>1.8*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.966,grav:.026,life:1,decay:willPop?.021:.009+Math.random()*.0045,r:willPop?1.25:.92+Math.random()*.28,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:true,pop:willPop,hist:[[x,y]],maxHist:7});
-  }
+  for(let i=0;i<avail;i++){const a=(i/avail)*TAU+(Math.random()-.5)*.09,sp=(1.35+Math.random()*2.35)*power,pop=i%6===0&&sp>1.8*power;nyPushSpark(x,y,Math.cos(a)*sp,Math.sin(a)*sp,.966,.026,pop?.021:.009+Math.random()*.0045,pop?1.2:.92,palIdx,i%3,pal[i%3],5,pop)}
  }else if(style==='willow'){
-  for(let i=0;i<avail;i++){
-   const a=Math.random()*TAU,sp=(.7+Math.random()*2.35)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-.3,drag:.96,grav:.04,life:1,decay:.0055+Math.random()*.0032,r:.9+Math.random()*.26,palIdx,ci:i%3===0?0:1,color:pal[i%3===0?0:1],twinkle:true,hist:[[x,y]],maxHist:11});
-  }
+  for(let i=0;i<avail;i++){const a=Math.random()*TAU,sp=(.7+Math.random()*2.35)*power,ci=i%3===0?0:1;nyPushSpark(x,y,Math.cos(a)*sp,Math.sin(a)*sp-.3,.96,.04,.0058+Math.random()*.0032,.92,palIdx,ci,pal[ci],8)}
  }else{
-  for(let i=0;i<avail;i++){
-   const a=(i/avail)*TAU+(Math.random()-.5)*.1,sp=(1.2+Math.random()*2.45)*power;
-   nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.968,grav:.026,life:1,decay:.0088+Math.random()*.0045,r:.95+Math.random()*.28,palIdx,ci:cIdx(i),color:pal[cIdx(i)],twinkle:Math.random()<.4,hist:[[x,y]],maxHist:7});
-  }
+  for(let i=0;i<avail;i++){const a=(i/avail)*TAU+(Math.random()-.5)*.1,sp=(1.2+Math.random()*2.45)*power;nyPushSpark(x,y,Math.cos(a)*sp,Math.sin(a)*sp,.968,.026,.0088+Math.random()*.0045,.95,palIdx,i%3,pal[i%3],5)}
  }
  nyRipples.push({x,y,r:4,max:42*power,alpha:.32,color:pal[1]});
 }
 function nySpawnSecondaryPop(x,y,palIdx){
- const pal=nyPalettes[palIdx];
- const n=8;
- for(let i=0;i<n;i++){
-  const a=(i/n)*TAU+Math.random()*.25,sp=.8+Math.random()*.95;
-  nySparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,drag:.95,grav:.03,life:.92,decay:.019+Math.random()*.008,r:.82+Math.random()*.22,palIdx,ci:0,color:pal[0],twinkle:true,hist:[[x,y]],maxHist:5});
- }
+ const pal=nyPalettes[palIdx],n=nyLow?5:7;
+ for(let i=0;i<n;i++){const a=(i/n)*TAU+Math.random()*.25,sp=.8+Math.random()*.95;nyPushSpark(x,y,Math.cos(a)*sp,Math.sin(a)*sp,.95,.03,.019+Math.random()*.008,.85,palIdx,0,pal[0],4)}
 }
 function nySpawnMeteor(){
- const fromRight=Math.random()<.72;
- const x=fromRight?nyW*(.55+Math.random()*.4):nyW*(.05+Math.random()*.4);
- const y=nyH*(.04+Math.random()*.24);
- const vx=(fromRight?-1:1)*(4.8+Math.random()*2.8);
- const vy=1.9+Math.random()*1.6;
- nyMeteors.push({x,y,vx,vy,life:1,decay:.014+Math.random()*.008,len:62+Math.random()*54});
+ const R=Math.random()<.72;
+ nyMeteors.push({x:R?nyW*(.55+Math.random()*.4):nyW*(.05+Math.random()*.4),y:nyH*(.04+Math.random()*.24),vx:(R?-1:1)*(4.8+Math.random()*2.8),vy:1.9+Math.random()*1.6,life:1,decay:.014+Math.random()*.008,len:62+Math.random()*54});
 }
 function launchFirework(tx,ty,style,paletteIdx,fast){
  if(!nyOpen)return;
- const chosenStyle=style||nyPickStyle();
- const palIdx=paletteIdx!=null?paletteIdx:(chosenStyle==='willow'?0:Math.floor(Math.random()*nyPalettes.length));
- const sx=clamp(tx+(Math.random()-.5)*nyW*.16,nyW*.08,nyW*.92);
- const sy=nyH+12;
- const dur=fast?.30+Math.random()*.1:.56+Math.random()*.18;
- nyRockets.push({sx,sy,tx,ty,cx:mix(sx,tx,.5)+(Math.random()-.5)*36,cy:mix(sy,ty,.36),t:0,dur,style:chosenStyle,paletteIdx:palIdx,color:nyPalettes[palIdx][0],hist:[[sx,sy]]});
+ const chosenStyle=style||nyPickStyle(),palIdx=paletteIdx!=null?paletteIdx:(chosenStyle==='willow'?0:Math.floor(Math.random()*nyPalettes.length));
+ const sx=clamp(tx+(Math.random()-.5)*nyW*.16,nyW*.08,nyW*.92),sy=nyH+12,hx=new Float32Array(7),hy=new Float32Array(7);hx[0]=sx;hy[0]=sy;
+ nyRockets.push({sx,sy,tx,ty,cx:mix(sx,tx,.5)+(Math.random()-.5)*36,cy:mix(sy,ty,.36),t:0,dur:fast?.3+Math.random()*.1:.56+Math.random()*.18,style:chosenStyle,paletteIdx:palIdx,color:nyPalettes[palIdx][0],hx,hy,hi:1,hn:1,x:sx,y:sy});
 }
 function nySalvo(count=3,special=false){
  for(let i=0;i<count;i++){
-  const timer=setTimeout(()=>{
-   if(!nyOpen)return;
-   const pt=nySafeTarget();
-   const st=special?(i===0?'willow':i===1?'heart':'text2027'):undefined;
-   const pi=special?(i%2===0?0:1):undefined;
-   launchFirework(pt.x,pt.y,st,pi,i===0);
-  },i*260);
-  nyOpeningTimers.push(timer);
+  nyOpeningTimers.push(setTimeout(()=>{
+   if(!nyOpen)return;const pt=nySafeTarget();
+   launchFirework(pt.x,pt.y,special?(i===0?'willow':i===1?'heart':'text2027'):undefined,special?(i%2===0?0:1):undefined,i===0);
+  },i*260));
  }
+}
+function nyStrokeRing(hx,hy,start,from,to,ml){
+ ng.beginPath();
+ for(let q=from;q<=to;q++){const idx=(start+q)%ml;if(q===from)ng.moveTo(hx[idx],hy[idx]);else ng.lineTo(hx[idx],hy[idx])}
+ ng.stroke();
 }
 function nyStep(now){
  if(!nyOpen)return;
  nyFrame=requestAnimationFrame(nyStep);
  if(document.hidden){nyLast=0;return}
- const dt=nyLast?Math.min(48,now-nyLast):16.7;
- nyLast=now;
+ const dt=nyLast?Math.min(48,now-nyLast):16.7;nyLast=now;
+ nyEma=mix(nyEma,dt,.06);
+ if(nyEma>26&&!nyLow)nyLow=true;
  const k=dt/16.67,sec=now/1000;
  if(now>=nyNextLaunch&&!nyOverlay.classList.contains('intro')){
-  const pt=nySafeTarget();
-  launchFirework(pt.x,pt.y);
-  nyNextLaunch=now+1350+Math.random()*1150;
+  const pt=nySafeTarget();launchFirework(pt.x,pt.y);
+  nyNextLaunch=now+(nyLow?1900:1350)+Math.random()*1150;
  }
- if(now>=nyNextMeteor){
-  nySpawnMeteor();
-  nyNextMeteor=now+4200+Math.random()*3600;
- }
- // 1. Sky, warm horizon dawn glow, twinkling stars & shooting stars
- ng.globalCompositeOperation='source-over';
- ng.globalAlpha=1;
- ng.fillStyle=nyBg;ng.fillRect(0,0,nyW,nyH);
- ng.fillStyle=nyDawn;ng.fillRect(0,0,nyW,nyH);
- for(const s of nyStars){
-  ng.globalAlpha=.22+.48*(.5+.5*Math.sin(sec*s.sp+s.ph));
-  ng.fillStyle='#fff6ea';
-  ng.fillRect(s.x*nyW,s.y*nyH,s.r,s.r);
- }
+ if(now>=nyNextMeteor){nySpawnMeteor();nyNextMeteor=now+4200+Math.random()*3600}
+ // 1. Cached sky blit + twinkling stars + shooting stars
+ ng.globalCompositeOperation='source-over';ng.globalAlpha=1;
+ ng.drawImage(nySkyCanvas,0,0,nyW,nyH);
+ ng.fillStyle='#fff6ea';
+ for(let i=0;i<nyStars.length;i++){const s=nyStars[i];ng.globalAlpha=.22+.46*(.5+.5*Math.sin(sec*s.sp+s.ph));ng.fillRect(s.x*nyW,s.y*nyH,s.r,s.r)}
  ng.lineCap='round';
  for(let i=nyMeteors.length-1;i>=0;i--){
-  const m=nyMeteors[i];
-  m.x+=m.vx*k;m.y+=m.vy*k;m.life-=m.decay*k;
-  if(m.life<=0){nyMeteors.splice(i,1);continue}
-  const norm=Math.hypot(m.vx,m.vy)||1,tx=m.x-m.vx/norm*m.len,ty=m.y-m.vy/norm*m.len;
-  const gr=ng.createLinearGradient(m.x,m.y,tx,ty);
-  gr.addColorStop(0,`rgba(255,248,232,${m.life*.88})`);
-  gr.addColorStop(1,'rgba(255,230,210,0)');
-  ng.globalAlpha=1;ng.strokeStyle=gr;ng.lineWidth=1.5;
-  ng.beginPath();ng.moveTo(m.x,m.y);ng.lineTo(tx,ty);ng.stroke();
+  const m=nyMeteors[i];m.x+=m.vx*k;m.y+=m.vy*k;m.life-=m.decay*k;
+  if(m.life<=0){nyMeteors[i]=nyMeteors[nyMeteors.length-1];nyMeteors.pop();continue}
+  const n=Math.hypot(m.vx,m.vy)||1,tx=m.x-m.vx/n*m.len,ty=m.y-m.vy/n*m.len;
+  const gr=ng.createLinearGradient(m.x,m.y,tx,ty);gr.addColorStop(0,`rgba(255,248,232,${m.life*.88})`);gr.addColorStop(1,'rgba(255,230,210,0)');
+  ng.globalAlpha=1;ng.strokeStyle=gr;ng.lineWidth=1.5;ng.beginPath();ng.moveTo(m.x,m.y);ng.lineTo(tx,ty);ng.stroke();
  }
- // 2. Update physics & draw razor-thin tapered silk trails in source-over (never blows out to white!)
+ // 2. Rockets (1 polyline stroke each)
  for(let i=nyRockets.length-1;i>=0;i--){
-  const r=nyRockets[i];
-  r.t+=dt/(r.dur*1000);
-  if(r.t>=1){
-   nySpawnBurst(r.tx,r.ty,r.style,r.paletteIdx);
-   nyRockets.splice(i,1);
-   continue;
-  }
+  const r=nyRockets[i];r.t+=dt/(r.dur*1000);
+  if(r.t>=1){nySpawnBurst(r.tx,r.ty,r.style,r.paletteIdx);nyRockets[i]=nyRockets[nyRockets.length-1];nyRockets.pop();continue}
   const u=r.t,x=mix(mix(r.sx,r.cx,u),mix(r.cx,r.tx,u),u),y=mix(mix(r.sy,r.cy,u),mix(r.cy,r.ty,u),u);
-  r.hist.push([x,y]);
-  if(r.hist.length>8)r.hist.shift();
-  const len=r.hist.length;
-  for(let j=1;j<len;j++){
-   const q=j/(len-1||1);
-   ng.globalAlpha=.18+q*.68;
-   ng.strokeStyle=r.color;
-   ng.lineWidth=.4+q*.9;
-   ng.beginPath();ng.moveTo(r.hist[j-1][0],r.hist[j-1][1]);ng.lineTo(r.hist[j][0],r.hist[j][1]);ng.stroke();
-  }
+  r.x=x;r.y=y;r.hx[r.hi]=x;r.hy[r.hi]=y;r.hi=(r.hi+1)%7;if(r.hn<7)r.hn++;
+  if(r.hn>1){ng.globalAlpha=.7;ng.strokeStyle=r.color;ng.lineWidth=1.1;nyStrokeRing(r.hx,r.hy,(r.hi-r.hn+7)%7,0,r.hn-1,7)}
  }
- const liveHeads=[];
+ // 3. Sparks physics + 2-segment tapered silk trails (zero GC allocations)
+ const cap=nyCap();
  for(let i=nySparks.length-1;i>=0;i--){
   const s=nySparks[i];
-  if(s.mode==='text'){
+  if(s.mode){
    s.age+=dt/1000;
-   if(s.age<.38){
-    const e=1-Math.exp(-dt*.013);
-    s.x=mix(s.x,s.destX,e);
-    s.y=mix(s.y,s.destY,e);
-   }else if(s.age<1.75){
-    s.x=s.destX+Math.sin(sec*2.4+s.ph)*.35;
-    s.y=s.destY+Math.cos(sec*2.0+s.ph)*.25;
-   }else{
-    s.vy+=.014*k;
-    s.x+=s.vx*k;
-    s.y+=s.vy*k;
-    s.life-=.022*k;
-   }
-   if(s.life<=0){nySparks.splice(i,1);continue}
-   s.hist.push([s.x,s.y]);
-   if(s.hist.length>s.maxHist)s.hist.shift();
-   const tw=s.age>=.38&&s.age<1.75?(.78+.22*Math.sin(sec*9+s.ph)):1;
-   const a=clamp(s.life*tw,0,1);
-   if(s.age<.38&&s.hist.length>1){
-    for(let j=1;j<s.hist.length;j++){
-     const q=j/(s.hist.length-1);
-     ng.globalAlpha=a*q*.45;ng.strokeStyle=s.color;ng.lineWidth=.4+q*.45;
-     ng.beginPath();ng.moveTo(s.hist[j-1][0],s.hist[j-1][1]);ng.lineTo(s.hist[j][0],s.hist[j][1]);ng.stroke();
-    }
-   }
-   liveHeads.push([s,a,true]);
+   if(s.age<.38){const e=1-Math.exp(-dt*.013);s.x=mix(s.x,s.destX,e);s.y=mix(s.y,s.destY,e)}
+   else if(s.age<1.75){s.x=s.destX+Math.sin(sec*2.4+s.ph)*.3;s.y=s.destY+Math.cos(sec*2+s.ph)*.22}
+   else{s.vy+=.014*k;s.y+=s.vy*k;s.life-=.022*k}
+   if(s.life<=0){nySparks[i]=nySparks[nySparks.length-1];nySparks.pop();continue}
+   s.hx[s.hi]=s.x;s.hy[s.hi]=s.y;s.hi=(s.hi+1)%s.ml;if(s.hn<s.ml)s.hn++;
+   s.a=clamp(s.life*(s.age>=.38&&s.age<1.75?.78+.22*Math.sin(sec*9+s.ph):1),0,1);
+   if(s.age<.38&&s.hn>1){ng.globalAlpha=s.a*.4;ng.strokeStyle=s.color;ng.lineWidth=.7;nyStrokeRing(s.hx,s.hy,(s.hi-s.hn+s.ml)%s.ml,0,s.hn-1,s.ml)}
    continue;
   }
-  const d=Math.pow(s.drag,k);
-  s.vx*=d;s.vy=s.vy*d+s.grav*k;
-  s.x+=s.vx*k;s.y+=s.vy*k;
-  s.life-=s.decay*k;
+  const d=1-(1-s.drag)*k;s.vx*=d;s.vy=s.vy*d+s.grav*k;s.x+=s.vx*k;s.y+=s.vy*k;s.life-=s.decay*k;
   if(s.life<=0){
-   if(s.pop&&nySparks.length<(nyMobile()?690:1180))nySpawnSecondaryPop(s.x,s.y,s.palIdx);
-   nySparks.splice(i,1);
-   continue;
+   if(s.pop&&nySparks.length<cap)nySpawnSecondaryPop(s.x,s.y,s.palIdx);
+   nySparks[i]=nySparks[nySparks.length-1];nySparks.pop();continue;
   }
-  s.hist.push([s.x,s.y]);
-  if(s.hist.length>s.maxHist)s.hist.shift();
-  const flick=s.twinkle&&Math.random()<.18?.48:1;
-  const a=clamp(s.life*flick,0,1);
-  const len=s.hist.length;
-  for(let j=1;j<len;j++){
-   const q=j/(len-1||1);
-   ng.globalAlpha=Math.pow(q,1.8)*a*.68;
-   ng.strokeStyle=s.color;
-   ng.lineWidth=.45+q*(s.r-.15);
-   ng.beginPath();ng.moveTo(s.hist[j-1][0],s.hist[j-1][1]);ng.lineTo(s.hist[j][0],s.hist[j][1]);ng.stroke();
+  s.hx[s.hi]=s.x;s.hy[s.hi]=s.y;s.hi=(s.hi+1)%s.ml;if(s.hn<s.ml)s.hn++;
+  s.a=clamp(s.life*(s.tw&&Math.random()<.16?.5:1),0,1);
+  if(s.hn>1){
+   const start=(s.hi-s.hn+s.ml)%s.ml,mid=s.hn>>1;ng.strokeStyle=s.color;
+   if(mid>0){ng.globalAlpha=s.a*.28;ng.lineWidth=.55;nyStrokeRing(s.hx,s.hy,start,0,mid,s.ml)}
+   ng.globalAlpha=s.a*.68;ng.lineWidth=1.05;nyStrokeRing(s.hx,s.hy,start,mid,s.hn-1,s.ml);
   }
-  liveHeads.push([s,a,false]);
  }
- // 3. Subtle colored halos ONLY at spark heads (low alpha additive) + crisp pinpoint cores
+ // 4. Colored halos ONLY at spark heads (skipped on dim fading sparks in low-FPS mode)
  ng.globalCompositeOperation='lighter';
- for(const r of nyRockets){
-  const tip=r.hist[r.hist.length-1];
-  const sp=nyGlowSprites[r.paletteIdx][0];
-  ng.globalAlpha=.42;ng.drawImage(sp,tip[0]-4,tip[1]-4,8,8);
+ for(let i=0;i<nyRockets.length;i++){const r=nyRockets[i];ng.globalAlpha=.42;ng.drawImage(nyGlowSprites[r.paletteIdx][0],r.x-4,r.y-4,8,8)}
+ for(let i=0;i<nySparks.length;i++){
+  const s=nySparks[i];if(nyLow&&s.life<.35)continue;
+  const gs=s.mode?8:Math.min(10,5.8+s.r*3.6);
+  ng.globalAlpha=s.a*.36;ng.drawImage(nyGlowSprites[s.palIdx][s.ci],s.x-gs/2,s.y-gs/2,gs,gs);
  }
- for(const [s,a,isText] of liveHeads){
-  const sp=nyGlowSprites[s.palIdx][s.ci];
-  const gs=isText?8:Math.min(11,6+s.r*3.8);
-  ng.globalAlpha=a*(isText?.38:.36);
-  ng.drawImage(sp,s.x-gs/2,s.y-gs/2,gs,gs);
- }
+ // 5. Crisp pinpoint cores (fast fillRect) + tap ripples
  ng.globalCompositeOperation='source-over';
- for(const r of nyRockets){
-  const tip=r.hist[r.hist.length-1];
-  ng.globalAlpha=.95;ng.fillStyle=r.color;
-  ng.beginPath();ng.arc(tip[0],tip[1],1.35,0,TAU);ng.fill();
- }
- for(const [s,a,isText] of liveHeads){
-  ng.globalAlpha=a;
-  ng.fillStyle=s.life>.82?'#fff6df':s.color;
-  ng.beginPath();ng.arc(s.x,s.y,isText?s.r:s.r,0,TAU);ng.fill();
- }
+ for(let i=0;i<nyRockets.length;i++){const r=nyRockets[i];ng.globalAlpha=.95;ng.fillStyle=r.color;ng.fillRect(r.x-1.2,r.y-1.2,2.4,2.4)}
+ for(let i=0;i<nySparks.length;i++){const s=nySparks[i],sz=s.r*2;ng.globalAlpha=s.a;ng.fillStyle=s.life>.82?'#fff6df':s.color;ng.fillRect(s.x-s.r,s.y-s.r,sz,sz)}
  for(let i=nyRipples.length-1;i>=0;i--){
-  const rp=nyRipples[i];
-  rp.r+=dt*.09;
-  rp.alpha-=dt*.00095;
-  if(rp.alpha<=0||rp.r>=rp.max){nyRipples.splice(i,1);continue}
-  ng.globalAlpha=rp.alpha;ng.strokeStyle=rp.color;ng.lineWidth=1.1;
-  ng.beginPath();ng.arc(rp.x,rp.y,rp.r,0,TAU);ng.stroke();
+  const rp=nyRipples[i];rp.r+=dt*.09;rp.alpha-=dt*.00095;
+  if(rp.alpha<=0||rp.r>=rp.max){nyRipples[i]=nyRipples[nyRipples.length-1];nyRipples.pop();continue}
+  ng.globalAlpha=rp.alpha;ng.strokeStyle=rp.color;ng.lineWidth=1.1;ng.beginPath();ng.arc(rp.x,rp.y,rp.r,0,TAU);ng.stroke();
  }
  ng.globalAlpha=1;
 }
